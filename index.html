@@ -1,289 +1,1268 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#100b1c">
-<title>RIYZ PROXY - Secure Your Connection</title>
-<style>
-:root {
-  --bg:#0b0812;
-  --panel:#171122;
-  --purple:#9b5cff;
-  --light:#c5a1ff;
-  --text:#f5f0ff;
-  --muted:#a69bb8;
-  --border:#302341;
-}
-* {box-sizing:border-box}
-body {
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:var(--bg);
-  color:var(--text);
-}
-header {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:18px 7%;
-  border-bottom:1px solid var(--border);
-}
-.logo {font-size:22px;font-weight:bold;color:var(--light)}
-nav {display:flex;gap:20px;align-items:center}
-a {color:var(--text);text-decoration:none}
-button {
-  border:0;
-  border-radius:9px;
-  padding:12px 18px;
-  font-weight:bold;
-  cursor:pointer;
-}
-.primary {background:var(--purple);color:white}
-.secondary {background:#291b3d;color:white}
-.container {max-width:1050px;margin:auto;padding:45px 20px}
-.hero {text-align:center;padding:65px 15px}
-.hero h1 {font-size:42px;margin:10px 0}
-.hero h1 span {color:var(--purple)}
-.hero p {color:var(--muted);line-height:1.7}
-.grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:16px;
-  margin-top:25px;
-}
-.card {
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:14px;
-  padding:22px;
-}
-.card h3 {color:var(--light)}
-.card p {color:var(--muted);line-height:1.6}
-.auth-wrap {
-  max-width:420px;
-  margin:35px auto;
-  padding:0 18px;
-}
-.auth {
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:16px;
-  padding:25px;
-}
-.auth h2 {text-align:center;margin-top:5px}
-.auth p {text-align:center;color:var(--muted)}
-.field {margin:17px 0}
-.field label {display:block;margin-bottom:8px}
-.field input {
-  width:100%;
-  padding:14px;
-  border:1px solid var(--border);
-  border-radius:9px;
-  background:#0d0915;
-  color:white;
-  outline:none;
-}
-.field input:focus {border-color:var(--purple)}
-.auth button {width:100%;margin-top:10px}
-.auth-switch {text-align:center;margin-top:20px}
-.auth-switch a {color:var(--light)}
-.page {display:none}
-.page.active {display:block}
-.notice {
-  background:#211832;
-  border:1px solid var(--border);
-  padding:13px;
-  border-radius:10px;
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.6;
-}
-footer {
-  text-align:center;
-  padding:30px 15px;
-  border-top:1px solid var(--border);
-  color:var(--muted);
-  margin-top:50px;
-}
-.menu {display:flex;gap:10px}
-@media(max-width:600px) {
-  header {padding:15px;flex-wrap:wrap;gap:12px}
-  nav {gap:12px;font-size:13px}
-  .hero h1 {font-size:32px}
-  .container {padding:30px 16px}
-}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SKIEE PROXY — Powered by HNPROXY</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Outfit"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        royal: {
+                            50: '#EFF6FF',
+                            100: '#DBEAFE',
+                            500: '#3B82F6',
+                            600: '#2563EB',
+                            700: '#1D4ED8',
+                            900: '#172554',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F1F5F9;
+            color: #0F172A;
+            background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+        .vip-card {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            box-shadow: 0 12px 32px -12px rgba(23, 37, 84, 0.07);
+            transition: all 0.2s ease;
+        }
+        .vip-card:hover {
+            border-color: #93C5FD;
+            transform: translateY(-2px);
+            box-shadow: 0 18px 38px -12px rgba(37, 99, 235, 0.14);
+        }
+        .btn-royal {
+            background: linear-gradient(135deg, #2563EB 0%, #1E40AF 100%);
+            color: #FFFFFF;
+            transition: all 0.2s ease;
+        }
+        .btn-royal:hover {
+            box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.45);
+            transform: translateY(-1px);
+        }
+        .mode-pill-active {
+            background: linear-gradient(135deg, #2563EB 0%, #1E40AF 100%) !important;
+            color: #FFFFFF !important;
+            border-color: #1D4ED8 !important;
+            box-shadow: 0 8px 20px -4px rgba(37, 99, 235, 0.4);
+        }
+                    
+    </style>
+<style id="vipIndexDarkOverride">
+        /* === VIP INDEX DARK MODE START === */
+        html.vip-dark,
+        body.vip-dark {
+            background: #080C14 !important;
+            background-color: #080C14 !important;
+            background-image: radial-gradient(rgba(59, 130, 246, 0.16) 1px, transparent 1px) !important;
+            background-size: 28px 28px !important;
+            color: #F8FAFC !important;
+        }
+        body.vip-dark header {
+            background: rgba(11, 15, 25, 0.94) !important;
+            border-color: #1E293B !important;
+        }
+        /* Matikan semua background putih / gradasi terang pada kartu apa pun di index.php */
+        body.vip-dark .royal-card,
+        body.vip-dark .glass-card,
+        body.vip-dark .feature-card,
+        body.vip-dark .mode-card,
+        body.vip-dark .vip-card,
+        body.vip-dark .bg-white,
+        body.vip-dark [class*="bg-white"],
+        body.vip-dark [class*="from-white"],
+        body.vip-dark [class*="via-white"],
+        body.vip-dark [class*="to-white"],
+        body.vip-dark [class*="from-slate-50"],
+        body.vip-dark [class*="from-blue-50"] {
+            background: #111827 !important;
+            background-color: #111827 !important;
+            background-image: none !important;
+            border-color: #1E293B !important;
+            color: #F8FAFC !important;
+            box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.7) !important;
+        }
+        /* Kotak sekunder (slate-50 / slate-100 / indigo-50) */
+        body.vip-dark .bg-slate-50,
+        body.vip-dark .bg-slate-100,
+        body.vip-dark [class*="bg-slate-50"],
+        body.vip-dark [class*="bg-slate-100"] {
+            background: #0F172A !important;
+            background-color: #0F172A !important;
+            background-image: none !important;
+            border-color: #1E293B !important;
+            color: #E2E8F0 !important;
+        }
+        body.vip-dark .bg-blue-50,
+        body.vip-dark .bg-blue-100,
+        body.vip-dark .bg-royal-50,
+        body.vip-dark [class*="bg-blue-50"],
+        body.vip-dark [class*="bg-royal-50"] {
+            background: rgba(37, 99, 235, 0.16) !important;
+            background-color: rgba(37, 99, 235, 0.16) !important;
+            background-image: none !important;
+            border-color: rgba(59, 130, 246, 0.35) !important;
+            color: #DBEAFE !important;
+        }
+        body.vip-dark .bg-emerald-50,
+        body.vip-dark .bg-emerald-100,
+        body.vip-dark [class*="bg-emerald-50"] {
+            background: rgba(16, 185, 129, 0.15) !important;
+            background-image: none !important;
+            border-color: rgba(16, 185, 129, 0.35) !important;
+            color: #6EE7B7 !important;
+        }
+        body.vip-dark .bg-amber-50,
+        body.vip-dark .bg-amber-100,
+        body.vip-dark [class*="bg-amber-50"] {
+            background: rgba(245, 158, 11, 0.15) !important;
+            background-image: none !important;
+            border-color: rgba(245, 158, 11, 0.35) !important;
+            color: #FDE68A !important;
+        }
+        body.vip-dark .bg-sky-50,
+        body.vip-dark .bg-sky-100,
+        body.vip-dark [class*="bg-sky-50"] {
+            background: rgba(14, 165, 233, 0.15) !important;
+            background-image: none !important;
+            border-color: rgba(14, 165, 233, 0.35) !important;
+            color: #BAE6FD !important;
+        }
+        body.vip-dark .bg-red-50,
+        body.vip-dark .bg-rose-50 {
+            background: rgba(244, 63, 94, 0.15) !important;
+            background-image: none !important;
+            border-color: rgba(244, 63, 94, 0.35) !important;
+            color: #FDA4AF !important;
+        }
+        /* Pastikan tombol utama & pill mode aktif tetap berwarna Royal Indigo */
+        body.vip-dark .btn-royal,
+        body.vip-dark .mode-pill-active {
+            background: linear-gradient(135deg, #2563EB 0%, #1E40AF 100%) !important;
+            color: #FFFFFF !important;
+            border-color: #3B82F6 !important;
+        }
+        /* Semua Teks Gelap Diubah Menjadi Terang Tajam */
+        body.vip-dark h1,
+        body.vip-dark h2,
+        body.vip-dark h3,
+        body.vip-dark h4,
+        body.vip-dark .text-slate-950,
+        body.vip-dark .text-slate-900,
+        body.vip-dark .text-slate-800,
+        body.vip-dark .text-blue-950,
+        body.vip-dark .text-blue-900 {
+            color: #F8FAFC !important;
+        }
+        body.vip-dark p,
+        body.vip-dark .text-slate-700,
+        body.vip-dark .text-slate-600 {
+            color: #CBD5E1 !important;
+        }
+        body.vip-dark .text-slate-500,
+        body.vip-dark .text-slate-400 {
+            color: #94A3B8 !important;
+        }
+        body.vip-dark .text-royal-600,
+        body.vip-dark .text-royal-700,
+        body.vip-dark .text-blue-600,
+        body.vip-dark .text-blue-700 {
+            color: #60A5FA !important;
+        }
+        body.vip-dark .border-slate-100,
+        body.vip-dark .border-slate-200,
+        body.vip-dark .border-slate-300,
+        body.vip-dark .border-blue-100,
+        body.vip-dark .border-blue-200 {
+            border-color: #1E293B !important;
+        }
+        body.vip-dark input[type="text"],
+        body.vip-dark input[type="password"] {
+            background: #0B1120 !important;
+            border-color: #334155 !important;
+            color: #F8FAFC !important;
+        }
+        body.vip-dark footer {
+            background: #060911 !important;
+            border-color: #1E293B !important;
+        }
+        /* === VIP INDEX DARK MODE END === */
 </style>
+<link rel="icon" type="image/png" href="/skiee_logo.png?v=1">
 </head>
-<body>
+<body class="min-h-screen antialiased selection:bg-royal-600 selection:text-white">
 
-<header>
-  <div class="logo">RIYZ PROXY</div>
-  <nav>
-    <a href="#" onclick="showPage('home')">Beranda</a>
-    <a href="#layanan" onclick="showPage('home')">Layanan</a>
-    <button class="secondary" onclick="showPage('login')">Login</button>
-    <button class="primary" onclick="showPage('register')">Daftar</button>
-  </nav>
-</header>
+    <!-- NAVBAR -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="/" class="flex items-center gap-3">
+                <img src="/skiee_logo.png?v=1" alt="SKIEE PROXY" class="w-11 h-11 rounded-2xl shadow-md shrink-0" style="object-fit:contain"><!-- [SKIEE-WEB] -->
+                <div class="flex flex-col">
+                    <span class="font-extrabold text-xl tracking-tight text-slate-900 leading-none">SKIEE<span class="text-royal-600" style="margin-left:.28em">PROXY</span></span>
+                    <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-royal-600 mt-1">Powered by HNPROXY</span>
+                </div>
+            </a>
 
-<main>
-<section id="home" class="page active">
-  <div class="hero">
-    <h1>RIYZ <span>PROXY</span></h1>
-    <h2>Secure Your Connection.</h2>
-    <p>Platform pengelolaan layanan proxy dengan informasi layanan yang jelas dan mudah digunakan.</p>
-    <button class="primary" onclick="showPage('register')">Mulai Sekarang</button>
-    <button class="secondary" onclick="showPage('login')">Masuk Akun</button>
-  </div>
+            <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-600">
+                <a href="#mode-hunting" class="hover:text-royal-600 transition">Mode Hunting</a>
+                <a href="#fitur-panel" class="hover:text-royal-600 transition">Keunggulan</a>
+                <a href="#beli-akun" class="hover:text-royal-600 transition">Beli Akun / Kontak</a>
+            </nav>
 
-  <div class="container" id="layanan">
-    <h2>Layanan Kami</h2>
-    <div class="grid">
-      <div class="card">
-        <h3>HTTP / HTTPS</h3>
-        <p>Informasi layanan proxy HTTP dan HTTPS.</p>
-      </div>
-      <div class="card">
-        <h3>SOCKS5</h3>
-        <p>Informasi layanan proxy SOCKS5.</p>
-      </div>
-      <div class="card">
-        <h3>Monitoring</h3>
-        <p>Rencana pemantauan status layanan.</p>
-      </div>
+            <!-- Direct WA, Telegram & Popup Login Button -->
+            <!-- TOMBOL SAKLAR TEMA INDEX -->
+            <div class="flex items-center gap-2">
+                <button type="button" onclick="toggleVipIndexTheme()" id="btnVipIdxTheme"
+                        class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-blue-50 border border-slate-200 flex items-center justify-center text-slate-700 transition cursor-pointer shrink-0"
+                        title="Mode Terang / Gelap">
+                    <i id="vipIdxThemeIcon" class="fa-solid fa-moon text-sm text-blue-600"></i>
+                </button>
+            <!-- END TOMBOL SAKLAR TEMA INDEX -->
+                <a href="https://wa.me/6283173979327" target="_blank" rel="noopener"
+                   class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white text-xs font-bold shadow-sm transition">
+                    <i class="fa-brands fa-whatsapp text-base"></i>
+                    <span>WhatsApp</span>
+                </a>
+                <a href="https://wa.me/6281818187315" target="_blank" rel="noopener"
+                   class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white text-xs font-bold shadow-sm transition">
+                    <i class="fa-brands fa-whatsapp text-base"></i>
+                    <span>WhatsApp 2</span>
+                </a><!-- [HN-SKIEE-WA2] -->
+                <button type="button" onclick="hnBayar.buka()" data-hnb-tombol class="hnb-vip-beli" title="Beli atau perpanjang akun SKIEE PROXY"><!-- [HN-BAYAR] -->
+                    <i class="fa-solid fa-cart-shopping"></i><span>Beli</span>
+                </button>
+                <button type="button" onclick="openLoginModal()" class="px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider btn-royal cursor-pointer">
+                    Login
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION + LOGIN BOX -->
+    <section class="py-10 lg:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+
+                <!-- Left: Clean Commercial Pitch & Interactive Mode Selector -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-royal-50 border border-royal-100 text-royal-700 text-xs font-bold">
+                        <span>✦ POWERED BY HNPROXY</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-[1.15]">
+                        Platform Hunting Proxy Presisi untuk <span class="text-royal-600">Target IP, Kota, &amp; ASN</span>.
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+                        Temukan dan sambungkan proxy residensial berkualitas tinggi yang sesuai dengan kebutuhan lokasi, jaringan ASN, maupun kemiripan blok IP target Anda secara praktis dan instan dari jaringan <strong>1.74B+ IPs Pool</strong> global.
+                    </p>
+
+                    <!-- INTERACTIVE CLICKABLE MODE PILLS -->
+                    <div class="pt-1">
+                        <div class="text-xs font-mono font-bold uppercase tracking-wider text-slate-500 mb-2.5">KLIK MODE HUNTING UNTUK MELIHAT DETAIL:</div>
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" onclick="selectMode(0)" id="pill-0" class="mode-pill mode-pill-active px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-800 shadow-sm transition cursor-pointer">
+                                ⚡ Smart Auto-Scan
+                            </button>
+                            <button type="button" onclick="selectMode(1)" id="pill-1" class="mode-pill px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-800 shadow-sm hover:border-royal-500 transition cursor-pointer">
+                                🎯 Full Match (City + ASN)
+                            </button>
+                            <button type="button" onclick="selectMode(2)" id="pill-2" class="mode-pill px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-800 shadow-sm hover:border-royal-500 transition cursor-pointer">
+                                📡 ASN Only
+                            </button>
+                            <button type="button" onclick="selectMode(3)" id="pill-3" class="mode-pill px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-800 shadow-sm hover:border-royal-500 transition cursor-pointer">
+                                🏙️ City Only
+                            </button>
+                            <button type="button" onclick="selectMode(4)" id="pill-4" class="mode-pill px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-800 shadow-sm hover:border-royal-500 transition cursor-pointer">
+                                🌍 Country Only
+                            </button>
+                            <button type="button" onclick="selectMode(5)" id="pill-5" class="mode-pill px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-800 shadow-sm hover:border-royal-500 transition cursor-pointer">
+                                🛠️ Custom Mode &amp; ASN Preset
+                            </button>
+                            <button type="button" onclick="selectMode(6)" id="pill-6" class="mode-pill px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-800 shadow-sm hover:border-royal-500 transition cursor-pointer"><!-- [HN-V6KEV4] -->
+                                🔁 IPv6 ke IPv4
+                            </button>
+                        </div>
+
+                        <!-- Dynamic Info Box for Selected Mode -->
+                        <div id="mode-preview-box" class="mt-3 p-4 rounded-2xl bg-white border border-blue-100 shadow-sm">
+                            <div class="flex items-center justify-between gap-2 mb-1.5">
+                                <span id="mode-preview-title" class="font-extrabold text-sm text-royal-600">⚡ Smart Auto-Scan &amp; Normal Scan</span>
+                                <span id="mode-preview-badge" class="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 shrink-0">Otomatis &amp; Akurat</span>
+                            </div>
+                            <p id="mode-preview-desc" class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                Cukup masukkan Target IP Anda. Sistem akan secara otomatis mengenali lokasi Negara, Kota, dan jaringan ASN target, lalu mencarikan IP Terbaik yang paling identik.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 4 Clean Stats -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 pt-2">
+                        <div class="p-4 rounded-2xl vip-card">
+                            <div class="text-2xl font-extrabold font-mono text-royal-600">1.74B+</div>
+                            <div class="text-xs font-semibold text-slate-500 mt-0.5">IPs Pool Global</div>
+                        </div>
+                        <div class="p-4 rounded-2xl vip-card">
+                            <div class="text-2xl font-extrabold font-mono text-emerald-600">99.8%</div>
+                            <div class="text-xs font-semibold text-slate-500 mt-0.5">Uptime Server</div>
+                        </div>
+                        <div class="p-4 rounded-2xl vip-card">
+                            <div class="text-2xl font-extrabold font-mono text-slate-900">1-Click</div>
+                            <div class="text-xs font-semibold text-slate-500 mt-0.5">Instant Port Bind</div>
+                        </div>
+                        <div class="p-4 rounded-2xl vip-card">
+                            <div class="text-2xl font-extrabold font-mono text-slate-900">IPv4/v6</div>
+                            <div class="text-xs font-semibold text-slate-500 mt-0.5">Dual Protocol</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Main Login Card -->
+                <div class="lg:col-span-5">
+                    <div class="rounded-3xl bg-white border-2 border-blue-100 p-6 sm:p-8 shadow-xl">
+                        <div class="flex items-center justify-between gap-2 mb-5">
+                            <div>
+                                <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-royal-600 block">MEMBER AREA</span>
+                                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 whitespace-nowrap">Login SKIEE PROXY</h2>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-mono font-bold whitespace-nowrap shrink-0">● Online</span>
+                        </div>
+
+                        <div class="mb-5 p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600">
+                            Silakan masuk menggunakan kredensial akun khusus member <strong>vip-proxy.web.id</strong> Anda.
+                        </div>
+
+                        
+                        <form method="POST" action="" class="space-y-4">
+                                                        <div>
+                                <label class="block text-xs font-bold uppercase text-slate-700 mb-1.5">Username</label>
+                                <input type="text" name="username" required autocomplete="username" placeholder="Masukkan username..."
+                                    class="w-full px-4 py-3.5 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-royal-600 focus:bg-white transition">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-700 mb-1.5">Password</label>
+                                <div class="relative">
+                                    <input type="password" id="main-password" name="password" required autocomplete="current-password" placeholder="••••••••••••"
+                                        class="w-full pl-4 pr-11 py-3.5 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-royal-600 focus:bg-white transition">
+                                    <button type="button" onclick="togglePassword('main-password', 'eye-main')" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-700 cursor-pointer">
+                                        <i id="eye-main" class="fa-regular fa-eye text-base"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- VIP REMEMBER ME BOX -->
+                            <div class="flex items-center justify-between pt-1">
+                                <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+                                    <input type="checkbox" name="remember_me" value="1" checked
+                                           class="w-4 h-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer accent-blue-600">
+                                    <span class="text-xs font-semibold text-slate-600">Ingat saya (Simpan sesi 30 hari)</span>
+                                </label>
+                            </div>
+                            <!-- END VIP REMEMBER ME BOX -->
+                            <button type="submit" class="w-full py-4 px-6 rounded-xl font-bold text-sm uppercase tracking-wider btn-royal flex items-center justify-center gap-2 cursor-pointer">
+                                <span>Masuk ke Dashboard</span>
+                                <i class="fa-solid fa-arrow-right text-xs"></i>
+                            </button>
+                        </form>
+
+                        <!-- Direct Order WA & WA 2 -->
+                        <div class="mt-6 pt-5 border-t border-slate-200">
+                            <p class="text-xs font-bold text-slate-500 text-center mb-3">BELUM PUNYA AKUN? HUBUNGI ADMIN RESMI:</p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                <a href="https://wa.me/6283173979327?text=Halo%20Admin,%20saya%20ingin%20beli%20akun%20VIP-PROXY.WEB.ID" target="_blank" rel="noopener"
+                                   class="py-3 px-3 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold text-xs flex items-center justify-center gap-2 transition">
+                                    <i class="fa-brands fa-whatsapp text-base"></i>
+                                    <span>+62 831-7397-9327</span>
+                                </a>
+                                <a href="https://wa.me/6281818187315?text=Halo%20Admin,%20saya%20ingin%20beli%20akun%20VIP-PROXY.WEB.ID" target="_blank" rel="noopener"
+                                   class="py-3 px-3 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold text-xs flex items-center justify-center gap-2 transition">
+                                    <i class="fa-brands fa-whatsapp text-base"></i>
+                                    <span>+62 818-1818-7315</span>
+                                </a><!-- [HN-SKIEE-WA2] -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- PENJELASAN MODE HUNTING -->
+    <section id="mode-hunting" class="py-16 bg-white border-y border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-xs font-mono font-bold uppercase tracking-widest text-royal-600">MODE PENCARIAN PROXY</span>
+                <h2 class="text-3xl font-extrabold text-slate-900 mt-1">Pilihan Mode Hunting &amp; Seleksi IP Terbaik</h2>
+                <p class="text-sm text-slate-600 mt-2">Sesuaikan metode berburu proxy dengan spesifikasi target yang Anda inginkan:</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="p-6 rounded-2xl vip-card">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-3 py-1 rounded-lg bg-royal-50 text-royal-700 font-mono text-xs font-bold">MODE 1</span>
+                        <span class="text-xs font-bold text-emerald-600">Otomatis</span>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900 mb-2">Smart Auto-Scan &amp; Normal Scan</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Tempelkan <strong>Target IP</strong> Anda. Sistem akan mendeteksi Negara, Kota, dan ASN dari IP tersebut, lalu menyajikan <strong>IP Terbaik</strong> yang memiliki kemiripan blok IP paling dekat dengan target.
+                    </p>
+                </div>
+
+                <div class="p-6 rounded-2xl vip-card">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-3 py-1 rounded-lg bg-royal-50 text-royal-700 font-mono text-xs font-bold">MODE 2</span>
+                        <span class="text-xs font-mono text-slate-400">City + ASN</span>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900 mb-2">Full Match (City + ASN)</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Mencari dan memilih <strong>IP Terbaik</strong> yang wajib memiliki kesamaan <strong>Kota sekaligus ASN</strong> dengan Target IP Anda untuk tingkat kepresisian lokasi tertinggi.
+                    </p>
+                </div>
+
+                <div class="p-6 rounded-2xl vip-card">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-3 py-1 rounded-lg bg-emerald-50 text-emerald-700 font-mono text-xs font-bold">MODE 3</span>
+                        <span class="text-xs font-mono text-emerald-600 font-bold">Target Jaringan</span>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900 mb-2">ASN Only</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Fokus mengejar <strong>IP Terbaik</strong> dengan <strong>Nomor ASN / Provider Internet</strong> yang sama di negara target tanpa terikat pada satu kota tertentu.
+                    </p>
+                </div>
+
+                <div class="p-6 rounded-2xl vip-card">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-3 py-1 rounded-lg bg-royal-50 text-royal-700 font-mono text-xs font-bold">MODE 4</span>
+                        <span class="text-xs font-mono text-slate-400">Target Kota</span>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900 mb-2">City Only</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Fokus menyaring <strong>IP Terbaik</strong> yang berlokasi tepat di <strong>Kota yang sama</strong> dengan target Anda dari berbagai jaringan provider yang tersedia di kota tersebut.
+                    </p>
+                </div>
+
+                <div class="p-6 rounded-2xl vip-card">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-3 py-1 rounded-lg bg-royal-50 text-royal-700 font-mono text-xs font-bold">MODE 5</span>
+                        <span class="text-xs font-mono text-slate-400">Target Negara</span>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900 mb-2">Country Only</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Menjangkau seluruh jaringan di negara target untuk mendapatkan <strong>IP Terbaik</strong> dengan kemiripan blok IP terdekat secara cepat tanpa batasan kota.
+                    </p>
+                </div>
+
+                <div class="p-6 rounded-2xl vip-card">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-3 py-1 rounded-lg bg-royal-50 text-royal-700 font-mono text-xs font-bold">MODE 6</span>
+                        <span class="text-xs font-mono text-slate-400">Input Manual</span>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900 mb-2">Custom Mode &amp; ASN Preset</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Berburu proxy secara leluasa dengan memilih <strong>Negara, Kota, atau memilih daftar ASN Preset</strong> populer dunia tanpa harus memasukkan Target IP.
+                    </p>
+                </div>
+
+                <div class="p-6 rounded-2xl vip-card md:col-span-2 lg:col-span-3"><!-- [HN-V6KEV4] -->
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-3 py-1 rounded-lg bg-royal-50 text-royal-700 font-mono text-xs font-bold">MODE 7</span>
+                        <span class="text-xs font-mono text-slate-400">Khusus Target IPv6</span>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900 mb-2">IPv6 ke IPv4 (Pencocokan Mendalam)</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Punya <strong>Target IP berformat IPv6</strong>? Mode ini mencarikan <strong>IP Terbaik berformat IPv4</strong> dari negara yang sama, lalu mengutamakan yang <strong>jaringan ASN dan lokasi kotanya</strong> paling cocok dengan target.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KEUNGGULAN PLATFORM -->
+    <section id="fitur-panel" class="py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-xs font-mono font-bold uppercase tracking-widest text-royal-600">KEUNGGULAN LAYANAN</span>
+                <h2 class="text-3xl font-extrabold text-slate-900 mt-1">Dirancang untuk Kecepatan &amp; Kemudahan Pemakaian</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="p-6 rounded-2xl vip-card flex gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-royal-600 text-white font-bold flex items-center justify-center shrink-0">⚡</div>
+                    <div>
+                        <h4 class="font-bold text-slate-900 text-base">Pencarian Cepat &amp; Akurasi Tinggi</h4>
+                        <p class="text-sm text-slate-600 mt-1">Menyaring kandidat proxy secara otomatis dan langsung menampilkan rekomendasi IP Terbaik beserta daftar kandidat pendamping dalam sekali klik.</p>
+                    </div>
+                </div>
+
+                <div class="p-6 rounded-2xl vip-card flex gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-royal-600 text-white font-bold flex items-center justify-center shrink-0">🔄</div>
+                    <div>
+                        <h4 class="font-bold text-slate-900 text-base">Dukungan Penuh IPv4 &amp; IPv6</h4>
+                        <p class="text-sm text-slate-600 mt-1">Mendukung pencarian untuk format target IPv4 maupun IPv6 secara otomatis sehingga hasil proxy yang keluar selalu sinkron dengan kebutuhan Anda.</p>
+                    </div>
+                </div>
+
+                <div class="p-6 rounded-2xl vip-card flex gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-royal-600 text-white font-bold flex items-center justify-center shrink-0">🔌</div>
+                    <div>
+                        <h4 class="font-bold text-slate-900 text-base">1-Click Connect Port &amp; Aplikasi Android</h4>
+                        <p class="text-sm text-slate-600 mt-1">Langsung arahkan IP terbaik hasil hunting ke Port khusus akun Anda (HTTP/SOCKS5) tanpa perlu gonta-ganti pengaturan, atau gunakan langsung di aplikasi Android.</p>
+                    </div>
+                </div>
+
+                <div class="p-6 rounded-2xl vip-card flex gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-royal-600 text-white font-bold flex items-center justify-center shrink-0">🛡️</div>
+                    <div>
+                        <h4 class="font-bold text-slate-900 text-base">Jaringan Stabil 99.8% Uptime</h4>
+                        <p class="text-sm text-slate-600 mt-1">Didukung oleh infrastruktur jaringan <strong>HNPROXY</strong> dengan kapasitas <strong>1.74B+ IPs Pool</strong> yang selalu siap melayani kebutuhan hunting Anda 24/7.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KONTAK PEMBELIAN LISENSI -->
+    <section id="beli-akun" class="py-16 bg-royal-900 text-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
+            <span class="px-3 py-1 rounded-full bg-blue-800 text-blue-200 text-xs font-mono font-bold uppercase">OFFICIAL REGISTRATION</span>
+            <h3 class="text-3xl font-extrabold">Ingin Membeli atau Perpanjang Akun SKIEE PROXY?</h3>
+            <p class="text-sm sm:text-base text-blue-200 max-w-2xl mx-auto">
+                Hubungi Admin resmi kami melalui WhatsApp di bawah ini untuk pembelian maupun perpanjangan akun <strong>vip-proxy.web.id (Powered by HNPROXY)</strong>:
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
+                <button type="button" onclick="hnBayar.buka()" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-white hover:bg-blue-50 text-blue-700 font-bold text-sm flex items-center justify-center gap-2.5 shadow-lg transition cursor-pointer"><!-- [HN-BAYAR-CTA] -->
+                    <i class="fa-solid fa-qrcode text-xl"></i>
+                    <span>Beli / Perpanjang otomatis (QRIS)</span>
+                </button>
+                <a href="https://wa.me/6283173979327?text=Halo%20Admin,%20saya%20ingin%20beli%20akun%20VIP-PROXY.WEB.ID" target="_blank" rel="noopener"
+                   class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold text-sm flex items-center justify-center gap-2.5 shadow-lg transition">
+                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                    <span>WhatsApp: +62 831-7397-9327</span>
+                </a>
+                <a href="https://wa.me/6281818187315?text=Halo%20Admin,%20saya%20ingin%20beli%20akun%20VIP-PROXY.WEB.ID" target="_blank" rel="noopener"
+                   class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold text-sm flex items-center justify-center gap-2.5 shadow-lg transition">
+                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                    <span>WhatsApp: +62 818-1818-7315</span>
+                </a><!-- [HN-SKIEE-WA2] -->
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-8 bg-slate-950 text-slate-400 text-xs text-center">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div>&copy; 2026 <strong class="text-white">VIP-PROXY.WEB.ID</strong> — <strong class="text-blue-400">Powered by HNPROXY</strong>.</div>
+            <div class="font-mono">WA: +6283173979327 &bull; WA: 6281818187315</div>
+        </div>
+    </footer>
+
+    <!-- FLOATING WHATSAPP & TELEGRAM BUTTONS (CLEAN PROPORTIONAL FONT AWESOME ICONS) -->
+    <div class="fixed bottom-5 right-4 sm:right-6 z-40 flex flex-col gap-3">
+        <!-- WhatsApp 2 Floating Button -->
+        <a href="https://wa.me/6281818187315?text=Halo%20Admin,%20saya%20ingin%20beli%20akun%20VIP-PROXY.WEB.ID" target="_blank" rel="noopener" title="WhatsApp Admin 2"
+           class="relative w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-white flex items-center justify-center shadow-lg shadow-emerald-500/30 hover:scale-105 transition-transform duration-200">
+            <i class="fa-brands fa-whatsapp text-2xl sm:text-3xl leading-none"></i>
+            <span class="absolute -bottom-1 -left-1 w-5 h-5 rounded-full bg-white text-[#128C7E] text-[10px] font-black flex items-center justify-center shadow">2</span>
+        </a><!-- [HN-SKIEE-WA2] -->
+
+        <!-- WhatsApp Floating Button -->
+        <a href="https://wa.me/6283173979327?text=Halo%20Admin,%20saya%20ingin%20beli%20akun%20VIP-PROXY.WEB.ID" target="_blank" rel="noopener" title="WhatsApp Admin"
+           class="relative w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-white flex items-center justify-center shadow-lg shadow-emerald-500/30 hover:scale-105 transition-transform duration-200">
+            <span class="absolute top-0 right-0 flex h-3 w-3">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-200 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-400 border-2 border-white"></span>
+            </span>
+            <i class="fa-brands fa-whatsapp text-2xl sm:text-3xl leading-none"></i>
+        </a>
     </div>
 
-    <h2>Fitur Platform</h2>
-    <div class="grid">
-      <div class="card">
-        <h3>Dashboard Pengguna</h3>
-        <p>Rencana pengelolaan akun pengguna.</p>
-      </div>
-      <div class="card">
-        <h3>Panel Admin</h3>
-        <p>Rencana pengelolaan layanan oleh admin.</p>
-      </div>
-      <div class="card">
-        <h3>Pembayaran</h3>
-        <p>Integrasi pembayaran resmi direncanakan.</p>
-      </div>
+    <!-- POPUP MODAL LOGIN -->
+    <div id="loginModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
+        <div class="relative w-full max-w-md rounded-3xl bg-white border-2 border-blue-100 p-6 sm:p-8 shadow-2xl">
+            <button type="button" onclick="closeLoginModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold cursor-pointer">
+                ✕
+            </button>
+
+            <div class="mb-5">
+                <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-royal-600 block">MEMBER PORTAL</span>
+                <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 whitespace-nowrap">Login SKIEE PROXY</h3>
+            </div>
+
+            <form method="POST" action="" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-700 mb-1.5">Username</label>
+                    <input type="text" name="username" required autocomplete="username" placeholder="Masukkan username..."
+                        class="w-full px-4 py-3.5 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-royal-600 focus:bg-white transition">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-700 mb-1.5">Password</label>
+                    <div class="relative">
+                        <input type="password" id="modal-password" name="password" required autocomplete="current-password" placeholder="••••••••••••"
+                            class="w-full pl-4 pr-11 py-3.5 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-royal-600 focus:bg-white transition">
+                        <button type="button" onclick="togglePassword('modal-password', 'eye-modal')" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-700 cursor-pointer">
+                            <i id="eye-modal" class="fa-regular fa-eye text-base"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- VIP REMEMBER ME BOX -->
+                            <div class="flex items-center justify-between pt-1">
+                                <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+                                    <input type="checkbox" name="remember_me" value="1" checked
+                                           class="w-4 h-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer accent-blue-600">
+                                    <span class="text-xs font-semibold text-slate-600">Ingat saya (Simpan sesi 30 hari)</span>
+                                </label>
+                            </div>
+                            <!-- END VIP REMEMBER ME BOX -->
+                            <button type="submit" class="w-full py-4 px-6 rounded-xl font-bold text-sm uppercase tracking-wider btn-royal flex items-center justify-center gap-2 cursor-pointer">
+                    <span>Masuk Sekarang</span>
+                    <i class="fa-solid fa-arrow-right text-xs"></i>
+                </button>
+            </form>
+        </div>
     </div>
-  </div>
-</section>
 
-<section id="login" class="page">
-  <div class="auth-wrap">
-    <div class="auth">
-      <h2>Login RIYZ PROXY</h2>
-      <p>Masuk ke akun kamu</p>
-      <form onsubmit="demoLogin(event)">
-        <div class="field">
-          <label>Email</label>
-          <input type="email" placeholder="nama@email.com" required autocomplete="username">
-        </div>
-        <div class="field">
-          <label>Password</label>
-          <input type="password" placeholder="Masukkan password" required autocomplete="current-password">
-        </div>
-        <button class="primary" type="submit">Login</button>
-      </form>
-      <div class="auth-switch">
-        Belum punya akun?
-        <a href="#" onclick="showPage('register')">Daftar sekarang</a>
-      </div>
-    </div>
-  </div>
-</section>
+    <script>
+        if (window.location.hash) {
+            history.replaceState(null, null, window.location.pathname + window.location.search);
+        }
 
-<section id="register" class="page">
-  <div class="auth-wrap">
-    <div class="auth">
-      <h2>Buat Akun</h2>
-      <p>Daftar RIYZ PROXY</p>
-      <form onsubmit="demoRegister(event)">
-        <div class="field">
-          <label>Username</label>
-          <input type="text" placeholder="Buat username" required minlength="3" autocomplete="username">
-        </div>
-        <div class="field">
-          <label>Email</label>
-          <input type="email" placeholder="nama@email.com" required autocomplete="email">
-        </div>
-        <div class="field">
-          <label>Password</label>
-          <input type="password" id="password" placeholder="Minimal 8 karakter" required minlength="8" autocomplete="new-password">
-        </div>
-        <div class="field">
-          <label>Konfirmasi Password</label>
-          <input type="password" id="confirmPassword" placeholder="Ulangi password" required minlength="8" autocomplete="new-password">
-        </div>
-        <button class="primary" type="submit">Daftar Akun</button>
-      </form>
-      <div class="auth-switch">
-        Sudah punya akun?
-        <a href="#" onclick="showPage('login')">Login</a>
-      </div>
-    </div>
-  </div>
-</section>
-</main>
+        const modeDetails = [
+            {
+                title: "⚡ Smart Auto-Scan & Normal Scan",
+                badge: "Otomatis & Akurat",
+                desc: "Cukup masukkan Target IP Anda. Sistem akan secara otomatis mengenali lokasi Negara, Kota, dan jaringan ASN target, lalu mencarikan IP Terbaik yang paling identik."
+            },
+            {
+                title: "🎯 Full Match (City + ASN)",
+                badge: "Presisi Penuh",
+                desc: "Menyeleksi IP Terbaik yang wajib memiliki kecocokan Kota sekaligus jaringan ASN yang sama dengan Target IP Anda."
+            },
+            {
+                title: "📡 ASN Only",
+                badge: "Fokus Jaringan ASN",
+                desc: "Fokus mencari IP Terbaik dengan Nomor ASN / Provider Internet yang sama di negara target tanpa dibatasi pada satu kota tertentu."
+            },
+            {
+                title: "🏙️ City Only",
+                badge: "Fokus Lokasi Kota",
+                desc: "Fokus mencari IP Terbaik yang berlokasi tepat di Kota yang sama dengan target Anda dari seluruh jaringan provider yang tersedia."
+            },
+            {
+                title: "🌍 Country Only",
+                badge: "Jangkauan Negara",
+                desc: "Mencari IP Terbaik di seluruh wilayah negara target untuk mendapatkan kemiripan blok IP terdekat dengan cepat."
+            },
+            {
+                title: "🛠️ Custom Mode & ASN Preset",
+                badge: "Pilihan Manual",
+                desc: "Bebas menentukan Negara, Kota, atau memilih langsung dari daftar ASN Preset populer dunia tanpa harus memasukkan Target IP."
+            },
+            { // [HN-V6KEV4]
+                title: "🔁 IPv6 ke IPv4 (Pencocokan Mendalam)",
+                badge: "Khusus Target IPv6",
+                desc: "Masukkan Target IP berformat IPv6. Sistem mencarikan IP Terbaik berformat IPv4 dari negara yang sama, lalu mengutamakan yang jaringan ASN dan lokasi kotanya paling cocok dengan target."
+            }
+        ];
 
-<footer>
-  <strong>RIYZ PROXY</strong>
-  <p>Secure Your Connection.</p>
-  <p>© 2026 RIYZ PROXY. All rights reserved.</p>
-</footer>
+        function selectMode(idx) {
+            document.querySelectorAll('.mode-pill').forEach((btn, i) => {
+                if (i === idx) {
+                    btn.classList.add('mode-pill-active');
+                } else {
+                    btn.classList.remove('mode-pill-active');
+                }
+            });
+            document.getElementById('mode-preview-title').textContent = modeDetails[idx].title;
+            document.getElementById('mode-preview-badge').textContent = modeDetails[idx].badge;
+            document.getElementById('mode-preview-desc').textContent = modeDetails[idx].desc;
+        }
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+        function togglePassword(inputId, iconId) {
+            const input = document.getElementById(inputId);
+            const icon = document.getElementById(iconId);
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.className = 'fa-regular fa-eye-slash text-base';
+            } else {
+                input.type = 'password';
+                icon.className = 'fa-regular fa-eye text-base';
+            }
+        }
+
+        function openLoginModal() {
+            const modal = document.getElementById('loginModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeLoginModal() {
+            const modal = document.getElementById('loginModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        document.getElementById('loginModal').addEventListener('click', function(e) {
+            if (e.target === this) closeLoginModal();
+        });
+    </script>
+
 <script>
-const db = supabase.createClient(
-  'https://aklmoqhptmyqfmmvjejy.supabase.co',
-  'sb_publishable_M4eC9obD7UymGZ3pbRWsBA_Tjrpiwhq'
-);
+(function injectVipDeviceFingerprint() {
+    async function computeFp() {
+        try {
+            const parts = [
+                navigator.userAgent || '',
+                navigator.language || '',
+                screen.width + 'x' + screen.height + 'x' + screen.colorDepth,
+                navigator.hardwareConcurrency || '',
+                navigator.platform || '',
+                Intl.DateTimeFormat().resolvedOptions().timeZone || ''
+            ];
+            try {
+                const cv = document.createElement('canvas');
+                const gl = cv.getContext('webgl') || cv.getContext('experimental-webgl');
+                if (gl) {
+                    const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+                    if (dbg) {
+                        parts.push(gl.getParameter(dbg.UNMASKED_VENDOR_WEBGL) || '');
+                        parts.push(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || '');
+                    }
+                }
+            } catch (e) {}
 
-function showPage(page) {
-  document.querySelectorAll('.page').forEach(section => {
-    section.classList.remove('active');
-  });
-  document.getElementById(page).classList.add('active');
-  window.scrollTo(0,0);
+            const raw = parts.join('||');
+            const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(raw));
+            const hex = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+            const meta = (navigator.platform || 'Device') + ' (' + screen.width + 'x' + screen.height + ')';
+
+            document.querySelectorAll('form[method="POST"]').forEach(f => {
+                if (!f.querySelector('input[name="vip_device_fp"]')) {
+                    const i1 = document.createElement('input');
+                    i1.type = 'hidden';
+                    i1.name = 'vip_device_fp';
+                    i1.value = hex;
+                    f.appendChild(i1);
+
+                    const i2 = document.createElement('input');
+                    i2.type = 'hidden';
+                    i2.name = 'vip_device_meta';
+                    i2.value = meta;
+                    f.appendChild(i2);
+                }
+            });
+        } catch (err) {}
+    }
+    window.addEventListener('DOMContentLoaded', computeFp);
+})();
+</script>
+<script id="vipIndexDarkScript">
+function applyVipIndexTheme(isDark) {
+    const body = document.body;
+    const icon = document.getElementById('vipIdxThemeIcon');
+    const btn = document.getElementById('btnVipIdxTheme');
+    if (isDark) {
+        body.classList.add('vip-dark');
+        if (icon) icon.className = 'fa-solid fa-sun text-sm text-amber-400';
+        if (btn) {
+            btn.classList.remove('bg-slate-100', 'border-slate-200');
+            btn.classList.add('bg-slate-800', 'border-slate-700');
+        }
+    } else {
+        body.classList.remove('vip-dark');
+        if (icon) icon.className = 'fa-solid fa-moon text-sm text-blue-600';
+        if (btn) {
+            btn.classList.add('bg-slate-100', 'border-slate-200');
+            btn.classList.remove('bg-slate-800', 'border-slate-700');
+        }
+    }
 }
 
-async function demoRegister(event) {
-  event.preventDefault();
-  const form = event.target;
-  const username = form.querySelector('input[type="text"]').value;
-  const email = form.querySelector('input[type="email"]').value;
-  const password = document.getElementById('password').value;
-  const ulang = document.getElementById('confirmPassword').value;
+function toggleVipIndexTheme() {
+    const isNowDark = !document.body.classList.contains('vip-dark');
+    applyVipIndexTheme(isNowDark);
+    try {
+        localStorage.setItem('vip_dashboard_theme', isNowDark ? 'dark' : 'light');
+    } catch (e) {}
+}
 
-  if (password !== ulang) {
-    alert('Konfirmasi password tidak cocok.');
-    return;
+(function initVipIndexTheme() {
+    try {
+        if (localStorage.getItem('vip_dashboard_theme') === 'dark') {
+            applyVipIndexTheme(true);
+        }
+    } catch (e) {}
+})();
+</script>
+<style>
+#hnb{--hb-bg:#0B1528;--hb-panel:#0F1D36;--hb-line:#1F3358;--hb-ink:#E6EDF8;--hb-mute:#8FA3C0;--hb-pri:#2563EB;--hb-pri2:#0EA5E9;--hb-ok:#10B981;--hb-warn:#F59E0B;--hb-err:#F43F5E;
+ position:fixed;inset:0;z-index:2147483000;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(3,8,20,.72);
+ font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--hb-ink);-webkit-font-smoothing:antialiased}
+#hnb[data-tema=terang]{--hb-bg:#FFFFFF;--hb-panel:#F3F6FB;--hb-line:#D8E1EF;--hb-ink:#0F1B2E;--hb-mute:#5B6B84;background:rgba(15,27,46,.45)}
+#hnb[data-situs=vipproxy]{--hb-pri:#2563EB;--hb-pri2:#0284C7;font-family:'Outfit','Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif}
+#hnb[data-situs=vipproxy][data-tema=gelap]{--hb-bg:#0B1220;--hb-panel:#111A2E;--hb-line:#22324F;--hb-mute:#94A3B8}
+#hnb[data-situs=vipproxy][data-tema=terang]{--hb-panel:#F1F5FB;--hb-line:#DBE3F0}
+#hnb[data-situs=superproxy]{--hb-pri:#2D4BFF;--hb-pri2:#1F35C7;font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif} /* [SP-BAYAR] */
+#hnb[data-situs=superproxy][data-tema=gelap]{--hb-bg:#15172B;--hb-panel:#1A1C33;--hb-line:#272A45;--hb-ink:#EEF0FA;--hb-mute:#A7ACC9;--hb-pri:#4D66FF;--hb-pri2:#9DADFF}
+#hnb[data-situs=superproxy][data-tema=terang]{--hb-panel:#F7F8FC;--hb-line:#DCE0EB;--hb-ink:#14152B;--hb-mute:#4A4D6A}
+#hnb[data-situs=stromzproxy]{--hb-pri:#6B5BF6;--hb-pri2:#2FE8CE;font-family:'Space Grotesk','Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif}
+#hnb[data-situs=stromzproxy][data-tema=gelap]{--hb-bg:#0B1120;--hb-panel:#131C30;--hb-line:#223050;--hb-ink:#EAF0FB;--hb-mute:#8C98B4;--hb-pri:#8A7BFF;--hb-pri2:#2FE8CE}
+#hnb[data-situs=stromzproxy][data-tema=terang]{--hb-panel:#F4F6FC;--hb-line:#E2E7F2}
+#hnb .hb-langkah{margin-top:16px;padding:12px;border-radius:14px;border:1px solid var(--hb-line);background:var(--hb-panel)}
+#hnb .hb-langkah b{display:block;font-size:12.5px;color:var(--hb-mute);font-weight:700}
+#hnb .hb-langkah .hb-btn{margin-top:10px}
+#hnb .hb-langkah .hb-tg{background:#229ED9}
+#hnb.buka{display:flex}
+#hnb *{box-sizing:border-box}
+#hnb .hb-kartu{position:relative;width:100%;max-width:420px;max-height:calc(100vh - 32px);overflow:auto;background:var(--hb-bg);border:1px solid var(--hb-line);border-radius:22px;padding:22px 20px 20px;box-shadow:0 30px 80px rgba(0,0,0,.45);animation:hbMasuk .22s ease-out}
+@keyframes hbMasuk{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+@media (max-width:520px){#hnb{align-items:flex-end;padding:0}#hnb .hb-kartu{max-width:none;border-radius:22px 22px 0 0;max-height:94vh;padding-bottom:calc(20px + env(safe-area-inset-bottom))}}
+@media (prefers-reduced-motion:reduce){#hnb .hb-kartu{animation:none}#hnb .hb-bar i{transition:none}}
+#hnb .hb-tutup{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:10px;border:1px solid var(--hb-line);background:transparent;color:var(--hb-mute);font-size:18px;line-height:1;cursor:pointer}
+#hnb h3{margin:0 44px 4px 0;font-size:19px;font-weight:800;letter-spacing:-.01em}
+#hnb .hb-sub{margin:0 0 18px;font-size:13px;line-height:1.5;color:var(--hb-mute)}
+#hnb label.hb-l{display:block;font-size:12px;font-weight:700;color:var(--hb-mute);margin:12px 0 6px}
+#hnb .hb-in{width:100%;height:46px;border-radius:12px;border:1px solid var(--hb-line);background:var(--hb-panel);color:var(--hb-ink);padding:0 14px;font:600 15px/1 inherit;font-family:inherit;outline:none}
+#hnb .hb-in:focus{border-color:var(--hb-pri2);box-shadow:0 0 0 3px rgba(14,165,233,.22)}
+#hnb .hb-in[readonly]{opacity:.75}
+#hnb .hb-pw{position:relative}
+#hnb .hb-pw .hb-in{padding-right:52px}
+#hnb .hb-mata{position:absolute;top:3px;right:3px;width:40px;height:40px;display:grid;place-items:center;border:0;border-radius:10px;background:transparent;color:var(--hb-mute);cursor:pointer}
+#hnb .hb-mata:hover{color:var(--hb-ink)}
+#hnb .hb-mata:focus-visible{outline:2px solid var(--hb-pri2);outline-offset:0}
+#hnb .hb-pkt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+#hnb .hb-pkt button{text-align:left;border:1.5px solid var(--hb-line);background:var(--hb-panel);color:var(--hb-ink);border-radius:14px;padding:12px 12px 11px;cursor:pointer;font-family:inherit}
+#hnb .hb-pkt button b{display:block;font-size:13px;font-weight:800}
+#hnb .hb-pkt button span{display:block;font-size:12px;color:var(--hb-mute);margin-top:2px}
+#hnb .hb-pkt button strong{display:block;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:16px;margin-top:8px}
+#hnb .hb-metode button span{margin-top:3px;line-height:1.35}
+#hnb .hb-vou{display:flex;gap:8px;align-items:stretch}#hnb .hb-vou .hb-in{flex:1;min-width:0;text-transform:uppercase}#hnb .hb-vou .hb-btn{width:auto;margin:0;padding:0 18px;flex:none}#hnb .hb-vou-ok{color:var(--hb-ok);font-size:13px;margin:8px 0 0} /* [HN-VOUCHER] */
+#hnb .hb-pkt button[aria-pressed=true]{border-color:var(--hb-pri2);box-shadow:inset 0 0 0 1px var(--hb-pri2);background:linear-gradient(180deg,rgba(14,165,233,.12),transparent)}
+#hnb .hb-cek{display:flex;gap:10px;align-items:flex-start;margin:16px 0 4px;font-size:12.5px;line-height:1.5;color:var(--hb-mute);cursor:pointer}
+#hnb .hb-cek input{width:18px;height:18px;margin:1px 0 0;accent-color:var(--hb-pri)}
+#hnb .hb-btn{display:flex;width:100%;height:50px;align-items:center;justify-content:center;gap:8px;margin-top:16px;border:0;border-radius:14px;background:linear-gradient(90deg,var(--hb-pri),var(--hb-pri2));color:#fff;font:800 14.5px/1 inherit;font-family:inherit;cursor:pointer}
+#hnb .hb-btn.hb-dua{background:transparent;border:1px solid var(--hb-line);color:var(--hb-ink);height:44px;margin-top:10px;font-weight:700}
+#hnb .hb-btn[disabled]{opacity:.55;cursor:wait}
+#hnb .hb-btn:focus-visible,#hnb .hb-pkt button:focus-visible,#hnb .hb-tutup:focus-visible,#hnb .hb-salin:focus-visible{outline:2px solid var(--hb-pri2);outline-offset:2px}
+#hnb .hb-galat{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:rgba(244,63,94,.12);border:1px solid rgba(244,63,94,.35);color:#FDA4AF;font-size:13px;line-height:1.45}
+#hnb[data-tema=terang] .hb-galat{color:#BE123C}
+#hnb .hb-jml{margin:2px 0 14px;text-align:center}
+#hnb .hb-jml small{display:block;font-size:12.5px;color:var(--hb-mute)}
+#hnb .hb-angka{display:inline-block;margin-top:4px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:34px;font-weight:800;letter-spacing:-.02em}
+#hnb .hb-angka u{text-decoration:none;color:var(--hb-warn);border-bottom:3px solid var(--hb-warn)}
+#hnb .hb-catat{margin:6px auto 0;max-width:300px;font-size:12px;line-height:1.5;color:var(--hb-mute)}
+#hnb .hb-qr{width:min(260px,72vw);margin:0 auto;padding:12px;background:#fff;border-radius:16px}
+#hnb .hb-qr svg{display:block;width:100%;height:auto}
+#hnb .hb-bar{height:4px;border-radius:4px;background:var(--hb-line);margin:16px 0 8px;overflow:hidden}
+#hnb .hb-bar i{display:block;height:100%;background:var(--hb-pri2);transition:width 1s linear}
+#hnb .hb-tunggu{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--hb-mute)}
+#hnb .hb-tunggu b{font-family:'JetBrains Mono',ui-monospace,monospace;color:var(--hb-ink)}
+#hnb .hb-titik{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--hb-pri2);margin-right:6px;animation:hbKedip 1.2s infinite}
+@keyframes hbKedip{50%{opacity:.25}}
+#hnb .hb-ok{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:rgba(16,185,129,.15);color:var(--hb-ok);font-size:28px;margin:4px 0 12px}
+#hnb .hb-rinci{border:1px solid var(--hb-line);border-radius:14px;overflow:hidden;margin-top:6px}
+#hnb .hb-rinci div{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 12px;border-top:1px solid var(--hb-line);background:var(--hb-panel)}
+#hnb .hb-rinci div:first-child{border-top:0}
+#hnb .hb-rinci span{font-size:12.5px;color:var(--hb-mute)}
+#hnb .hb-rinci b{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:14px;word-break:break-all;text-align:right}
+#hnb .hb-salin{flex:none;border:1px solid var(--hb-line);background:transparent;color:var(--hb-mute);border-radius:8px;font:700 11px/1 inherit;font-family:inherit;padding:6px 8px;cursor:pointer}
+#hnb .hb-lambat{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.3);font-size:12.5px;line-height:1.5}
+#hnb [hidden]{display:none!important}
+#hnb .hb-info{margin-top:12px;padding:11px 12px;border-radius:12px;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.3);font-size:12.5px;line-height:1.5}
+.hnb-terbuka .hnb-tombol-apung{display:none}
+.hnb-vip-beli{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:12px;border:1.5px solid #C7D2FE;background:#EEF2FF;color:#4338CA;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s}
+.hnb-vip-beli:hover{background:#E0E7FF;border-color:#818CF8}
+.hnb-vip-beli:focus-visible{outline:2px solid #4F46E5;outline-offset:2px}
+.vip-dark .hnb-vip-beli{background:rgba(99,102,241,.14);border-color:rgba(129,140,248,.45);color:#C7D2FE}
+@media (max-width:380px){.hnb-vip-beli span{display:none}}
+.hnb-tombol-apung{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:2147482000;border:0;border-radius:999px;padding:12px 18px;background:linear-gradient(90deg,#2563EB,#0EA5E9);color:#fff;font:800 13px/1 'Plus Jakarta Sans',system-ui,sans-serif;box-shadow:0 10px 30px rgba(37,99,235,.4);cursor:pointer}
+</style>
+<div id="hnb" data-situs="vipproxy" role="dialog" aria-modal="true" aria-labelledby="hnb-judul"><div class="hb-kartu" id="hnb-isi"></div></div>
+<script data-cfasync="false" src="/hn_qr.js?v=146"></script>
+<script data-cfasync="false">/* [HN-REFERRAL-SATU] pulihkan ID browser (hn_wid) dari penyimpanan browser sebelum pembeli menekan Bayar */(function(){try{var K='hn_wid',re=/^[A-Za-z0-9\-]{8,64}$/;function ck(){var m=document.cookie.match(/(?:^|; )hn_wid=([A-Za-z0-9\-]{8,64})/);return m?m[1]:null}function db(f){try{var r=indexedDB.open('hn_s',1);r.onupgradeneeded=function(){try{r.result.createObjectStore('k')}catch(e){}};r.onsuccess=function(){try{f(r.result)}catch(e){}}}catch(e){}}function simpan(v){if(ck()!==v)document.cookie=K+'='+v+'; max-age=34560000; path=/; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'');try{localStorage.setItem(K,v)}catch(e){}db(function(d){d.transaction('k','readwrite').objectStore('k').put(v,K)})}var w=null;try{w=localStorage.getItem(K)}catch(e){}if(w&&re.test(w))return simpan(w);w=ck();if(w)return simpan(w);db(function(d){var g=d.transaction('k','readonly').objectStore('k').get(K);g.onsuccess=function(){var v=g.result;if(v&&re.test(v)&&!ck())simpan(v)}})}catch(e){}})();</script>
+<script data-cfasync="false">
+(function () {
+  var D = {"mode":"beli","user":"","paket":[{"kode":"jam12","nama":"12 Hours / 12 Jam","hari":1,"jam":12,"harga":20000,"hb":true,"lama":""},{"kode":"harian","nama":"Daily / Harian","hari":1,"jam":0,"harga":35000,"hb":true,"lama":""},{"kode":"mingguan","nama":"Weekly / Mingguan","hari":7,"jam":0,"harga":150000,"hb":false,"lama":""},{"kode":"bulanan","nama":"Monthly / Bulanan","hari":30,"jam":0,"harga":450000,"hb":false,"lama":""}],"situs":"vipproxy","merek":"SKIEE PROXY","menit":15,"app":"","metode":[{"kode":"id","nama":"QRIS","ket":"GoPay, DANA, OVO, ShopeePay, m-banking"}]};
+  var API = '/bayar_api.php', KUNCI = 'hnb_tagihan_' + D.mode;
+  var root = document.getElementById('hnb'), isi = document.getElementById('hnb-isi');
+  var st = { paket: (D.paket.filter(function (p) { return !p.hb; })[0] || D.paket[0] || {}).kode || '', /* [HN-HARIAN-WEB] pilihan awal tetap paket biasa */ tagihan: null, tPoll: 0, tHitung: 0, form: {}, lihat: {}, metode: metodeAwal() };
+  // Cara bayar awal: pilihan terakhir di browser ini, atau QRIS China bila bahasa halaman 中文.
+  function metodeAwal() {
+    var ada = function (k) { return D.metode.some(function (m) { return m.kode === k; }); };
+    try { var m = localStorage.getItem('hnb_metode'); if (m && ada(m)) return m; } catch (e) {}
+    var lang = ''; try { lang = localStorage.getItem('hnlang') || ''; } catch (e) {}
+    if ((lang === 'cn' || /^zh/i.test(document.documentElement.lang || '')) && ada('cn')) return 'cn';
+    return 'id';
   }
 
-  const { error } = await db.auth.signUp({
-    email, password,
-    options: { data: { username } }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function rp(n) { return 'Rp ' + Number(n).toLocaleString('id-ID'); }
+  function simpan(v) { try { v ? localStorage.setItem(KUNCI, v) : localStorage.removeItem(KUNCI); } catch (e) {} }
+  function ambil() { try { return localStorage.getItem(KUNCI) || ''; } catch (e) { return ''; } }
+  function tema() {
+    var h = document.documentElement, b = document.body;
+    var gelap = h.classList.contains('hn-dark') || h.classList.contains('vip-dark') || (b && b.classList.contains('vip-dark')) ||
+      (D.situs === 'superproxy' && h.getAttribute('data-tema') === 'gelap') || /* [SP-BAYAR] */
+      (D.situs === 'hnproxy' && D.mode === 'perpanjang' && b && !b.classList.contains('light-theme'));
+    root.setAttribute('data-tema', gelap ? 'gelap' : 'terang');
+  }
+  function berhenti() { clearInterval(st.tPoll); clearInterval(st.tHitung); clearTimeout(st.tKlaim); st.tPoll = st.tHitung = st.tKlaim = 0; st.sedangCek = false; }
+  function api(data) {
+    return fetch(API, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+      .then(function (r) { return r.json(); })
+      .catch(function () { return { status: 'error', message: 'Koneksi terputus. Periksa internet Anda lalu coba lagi.' }; });
+  }
+  function tutupBtn() { return '<button type="button" class="hb-tutup" aria-label="Tutup" data-aksi="tutup">&times;</button>'; }
+
+  var MATA = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+  var MATA_TUTUP = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.8 10.8 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6C3.9 8.4 2 12 2 12s3.5 7 10 7c1.8 0 3.4-.5 4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
+  function kolomSandi(id, ac, nilai) {
+    var lihat = !!st.lihat[id];
+    return '<div class="hb-pw"><input class="hb-in" id="' + id + '" type="' + (lihat ? 'text' : 'password') + '" autocomplete="' + ac + '" autocapitalize="none" spellcheck="false" maxlength="32" value="' + esc(nilai || '') + '">' +
+      '<button type="button" class="hb-mata" data-mata="' + id + '" aria-label="' + (lihat ? 'Sembunyikan password' : 'Lihat password') + '" aria-pressed="' + lihat + '">' + (lihat ? MATA_TUTUP : MATA) + '</button></div>';
+  }
+
+  function layarForm(galat) {
+    berhenti();
+    var beli = D.mode === 'beli', f = st.form;
+    var h = tutupBtn();
+    h += '<h3 id="hnb-judul">' + (beli ? 'Beli akun ' + esc(D.merek) : 'Perpanjang masa aktif') + '</h3>';
+    h += '<p class="hb-sub">' + (beli ? 'Akun aktif otomatis setelah pembayaran QRIS diterima.' : 'Masa aktif bertambah otomatis setelah pembayaran QRIS diterima.') + '</p>';
+    h += '<label class="hb-l" for="hnb-u">Username</label><input class="hb-in" id="hnb-u" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="30" value="' + esc(f.u || D.user) + '"' + (!beli && D.user ? ' readonly' : '') + '>';
+    if (beli || !D.user) h += '<label class="hb-l" for="hnb-p">Password</label>' + kolomSandi('hnb-p', beli ? 'new-password' : 'current-password', f.p);
+    if (beli) h += '<label class="hb-l" for="hnb-p2">Ulangi password</label>' + kolomSandi('hnb-p2', 'new-password', f.p2);
+    if (beli && D.situs === 'hnproxy') { var hk0 = f.tg ? hnbKontak(f.tg) : null; h += '<label class="hb-l" for="hnb-tg">Telegram atau WhatsApp</label><input class="hb-in" id="hnb-tg" placeholder="@username atau 08xxxxxxxxxx" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="60" value="' + esc(f.tg || '') + '" oninput="hnbKontakKet(this)"><p class="hb-sub" id="hnb-tg-ket" style="margin:4px 0 0;font-size:12px">' + esc(hk0 ? 'Terdeteksi: ' + hk0.tampil : 'Wajib, untuk pengingat masa aktif & bantuan admin. Isi username Telegram atau nomor WhatsApp.') + '</p>'; } // [HN-KONTAK]
+    h += '<label class="hb-l">Paket</label><div class="hb-pkt">';
+    D.paket.forEach(function (p) {
+      h += '<button type="button" data-pkt="' + esc(p.kode) + '" aria-pressed="' + (p.kode === st.paket) + '"><b>' + esc(p.nama.split(' / ').pop()) + '</b><span>' + (p.jam ? (p.jam === 12 ? 'setengah hari' : p.jam + ' jam') : p.hari + ' hari') /* [HN-WEB-12JAM] [HN-PAKET-KUSTOM] */ + (p.hb ? ' · tanpa kode voucher/referral' /* [HN-HARIAN-WEB2] */ : '') /* [HN-HARIAN-WEB] */ + '</span><strong>' + (p.hb ? rp(p.harga) : hargaVou(p)) /* [HN-HARIAN-WEB2] */ + '</strong></button>';
+    });
+    h += '</div>';
+    if (D.metode.length > 1) {
+      h += '<label class="hb-l">Cara bayar</label><div class="hb-pkt hb-metode">';
+      D.metode.forEach(function (m) {
+        h += '<button type="button" data-metode="' + esc(m.kode) + '" aria-pressed="' + (m.kode === st.metode) + '"><b>' + esc(m.nama) + '</b><span>' + esc(m.ket) + '</span></button>';
+      });
+      h += '</div>';
+    }
+    { // [HN-VOUCHER] [HN-VOUCHER-SITUS] kolom voucher di HNPROXY & VIP PROXY
+      h += '<label class="hb-l" for="hnb-v">Kode voucher' + (beli ? ' / referral' : '') + ' <span style="font-weight:400;opacity:.7">(opsional)</span></label><div class="hb-vou"><input class="hb-in" id="hnb-v" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="30" value="' + esc(f.v != null ? f.v : (beli ? refAwal() : '')) + '"><button type="button" class="hb-btn hb-dua" data-aksi="voucher">Pakai</button></div>';
+      if (st.vou && st.vou.jenis === 'referral') h += '<p class="hb-vou-ok">🤝 Kode referral <b>' + esc(st.vou.kode) + '</b> dipakai: ' + esc(st.vou.ringkas || ('diskon ' + st.vou.persen + '% untuk akun baru')) + '</p>' /* [HN-REFERRAL-ACAK] */; else // [HN-REFERRAL]
+      if (st.vou) h += '<p class="hb-vou-ok">🎟️ Voucher <b>' + esc(st.vou.kode) + '</b> berlaku: ' + (st.vou.jenis === 'acak' || st.vou.jenis === 'persen' /* [STROMZ-PANEL] */ ? esc(st.vou.keterangan || 'potongan acak') : 'potongan ' + rp(st.vou.potongan)) + '</p>' /* [HN-VOUCHER-ACAK] */;
+    }
+    if (st.vou && D.paket.some(function (p) { return p.kode === st.paket && p.hb; })) h += '<div class="hb-galat" role="alert">Kode voucher / referral tidak bisa dipakai untuk paket ' + (function () { var x = D.paket.filter(function (p) { return p.kode === st.paket; })[0]; return x && x.lama ? x.lama : (D.paket.some(function (p) { return p.jam; }) ? '12 jam dan 1 hari' : '1 hari'); })() /* [HN-PAKET-KUSTOM] */ + '. Kosongkan kolom kode, atau pilih paket 7/30 hari.</div>'; // [HN-HARIAN-WEB] [HN-HARIAN-WEB2]
+    if (beli) h += '<label class="hb-cek"><input type="checkbox" id="hnb-s"' + (f.s ? ' checked' : '') + '><span>Saya setuju dengan syarat & ketentuan ' + esc(D.merek) + '. Akun hanya untuk saya pakai sendiri dan tidak dapat dikembalikan (refund).</span></label>';
+    if (galat) h += '<div class="hb-galat" role="alert">' + esc(galat) + '</div>';
+    h += '<button type="button" class="hb-btn" data-aksi="lanjut">' + (beli ? 'Lanjutkan pembayaran' : 'Lanjut ke pembayaran') + '</button>';
+    if (!beli) h += '<p class="hb-sub" style="margin:14px 0 0;text-align:center">🤝 Ajak teman beli ' + esc(D.merek) + (D.situs !== 'hnproxy' /* [SP-BAYAR] */ ? ', dapat poin masa aktif. <a href="/referral"' : ', dapat komisi. <a href="/referral"') + ' style="color:var(--hb-pri2);font-weight:700">Kode referral saya</a></p>'; // [HN-REFERRAL]
+    isi.innerHTML = h;
+    var first = isi.querySelector('.hb-in:not([readonly])'); if (first && !galat) first.focus();
+  }
+
+  function bacaForm() {
+    var g = function (id) { var e = document.getElementById(id); return e ? e.value : ''; };
+    var s = document.getElementById('hnb-s');
+    st.form = { u: g('hnb-u').trim(), p: g('hnb-p'), p2: g('hnb-p2'), s: s ? s.checked : false, v: g('hnb-v').trim().toUpperCase(), tg: g('hnb-tg').trim() }; // [HN-VOUCHER]
+    return st.form;
+  }
+
+  function lanjut(btn) {
+    var f = bacaForm(), beli = D.mode === 'beli';
+    if (!f.u) return layarForm('Username wajib diisi.');
+    if ((beli || !D.user) && !f.p) return layarForm('Password wajib diisi.');
+    if (beli && f.p !== f.p2) return layarForm('Ulangi password belum sama dengan password.');
+    if (beli && D.situs === 'hnproxy' && !hnbKontak(f.tg)) return layarForm('Isi username Telegram (contoh @budi_proxy) atau nomor WhatsApp (contoh 0812xxxxxxx) dengan benar.'); // [HN-KONTAK]
+    if (beli && !f.s) return layarForm('Centang persetujuan syarat & ketentuan untuk melanjutkan.');
+    btn.disabled = true; btn.textContent = 'Membuat QRIS…';
+    api({ action: 'buat', tipe: D.mode, username: f.u, password: f.p, password2: f.p2, paket: st.paket, setuju: f.s ? 1 : 0, sumber: beli ? 'web' : 'dashboard', metode: st.metode, voucher: f.v || '', tg: (f.tg || '').trim() })
+      .then(function (r) {
+        if (r.status !== 'success') return layarForm(r.message || 'Gagal membuat tagihan.');
+        st.tagihan = r.tagihan; simpan(r.tagihan.kode); layarBayar();
+      });
+  }
+
+  function hnbKontak(s) { // [HN-KONTAK] sama dengan hr_kontak() di server: username Telegram, ID Telegram, atau nomor WhatsApp
+    s = String(s || '').trim(); if (!s || s.length > 60) return null;
+    s = s.replace(/^(?:https?:\/\/)?(?:www\.)?(?:t\.me|telegram\.me)\//i, '@').replace(/^(?:https?:\/\/)?(?:wa\.me\/|api\.whatsapp\.com\/send\?phone=)/i, '+');
+    var m = s.match(/^@?([A-Za-z][A-Za-z0-9_]{4,31})$/); if (m) return { jenis: 'tg', tampil: 'Telegram @' + m[1] };
+    var d = s.replace(/^@+/, '').replace(/[\s\-.()\/]/g, ''); if (!/^\+?\d{5,16}$/.test(d)) return null;
+    var plus = d.charAt(0) === '+'; d = d.replace(/^\+/, '');
+    if (/^08\d{8,11}$/.test(d)) d = '62' + d.slice(1); else if (!plus && /^8\d{8,11}$/.test(d)) d = '62' + d;
+    if (/^628\d{8,11}$/.test(d) || (plus && /^[1-9]\d{7,14}$/.test(d))) return { jenis: 'wa', tampil: 'WhatsApp +' + d };
+    if (!plus && /^[1-9]\d{4,11}$/.test(d)) return { jenis: 'tgid', tampil: 'ID Telegram ' + d };
+    return null;
+  }
+  window.hnbKontakKet = function (el) { // [HN-KONTAK] keterangan langsung di bawah kolom
+    var p = document.getElementById('hnb-tg-ket'); if (!p) return;
+    var v = String(el.value || '').trim(), k = hnbKontak(v);
+    p.textContent = !v ? 'Wajib, untuk pengingat masa aktif & bantuan admin. Isi username Telegram atau nomor WhatsApp.' : (k ? 'Terdeteksi: ' + k.tampil : 'Belum dikenali. Contoh: @budi_proxy atau 0812xxxxxxx');
+    p.style.color = v && !k ? '#f87171' : '';
+  };
+  function hargaVou(p) { // [HN-VOUCHER]
+    var xr = st.vou && st.vou.jenis === 'referral' ? (st.vou.paket || []).filter(function (q) { return q.kode === p.kode; })[0] : null; // [HN-REFERRAL-ACAK]
+    if (xr && xr.diskon_max > xr.diskon_min) return '<s style="display:block;opacity:.55;font-weight:400;font-size:.78em">' + rp(p.harga) + '</s>' + rp(p.harga - xr.diskon_max) + '<span style="display:block;font-weight:400;font-size:.72em;opacity:.8;font-family:system-ui,-apple-system,sans-serif">s.d. ' + rp(p.harga - xr.diskon_min) + ' · diskon acak</span>';
+    var d = st.vou ? (st.vou.jenis === 'referral' || st.vou.jenis === 'persen' /* [STROMZ-PANEL] */ ? refDiskon(p) : Math.max(0, Math.min(st.vou.potongan, p.harga - 1000))) : 0; // [HN-REFERRAL]
+    return d ? '<s style="display:block;opacity:.55;font-weight:400;font-size:.78em">' + rp(p.harga) + '</s>' + rp(p.harga - d) : rp(p.harga);
+  }
+  function cekVoucher(btn) {
+    var f = bacaForm();
+    if (!f.v) { st.vou = null; return layarForm(); }
+    btn.disabled = true; btn.textContent = 'Memeriksa…';
+    api({ action: 'voucher', voucher: f.v, username: f.u, tipe: D.mode, tg: (f.tg || '').trim() }).then(function (r) {
+      if (!r || r.status !== 'success') { st.vou = null; return layarForm((r && r.message) || 'Voucher tidak bisa dipakai.'); }
+      st.vou = r.voucher; layarForm();
+    });
+  }
+
+  // [HN-REFERRAL] Link ajakan hnproxy.io/?ref=KODE: kode diingat 30 hari di browser ini dan terisi otomatis saat membeli.
+  function refAwal() { try { var x = JSON.parse(localStorage.getItem('hnb_ref') || 'null'); return x && x.k && Date.now() - x.t < 2592e6 ? x.k : ''; } catch (e) { return ''; } }
+  function refDiskon(p) { var x = (st.vou.paket || []).filter(function (q) { return q.kode === p.kode; })[0]; return x ? x.diskon : 0; }
+  (function () { try { var k = (new URLSearchParams(location.search).get('ref') || '').toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 30); if (k) localStorage.setItem('hnb_ref', JSON.stringify({ k: k, t: Date.now() })); } catch (e) {} })();
+
+  function angka(t) {
+    var s = Number(t.nominal).toLocaleString('id-ID'), n = s.length;
+    return 'Rp ' + esc(s.slice(0, n - 3)) + '<u>' + esc(s.slice(n - 3)) + '</u>';
+  }
+
+  function gambarQR(teks) {
+    var q = qrcode(0, 'M'); q.addData(teks); q.make(); return q;
+  }
+
+  function layarBayar() {
+    berhenti();
+    var t = st.tagihan, q = gambarQR(t.qris);
+    var info = t.mode === 'buat_ulang' ? '<div class="hb-info">Akun lama Anda dengan username ini akan dibuat ulang persis seperti sebelumnya.</div>'
+      : (t.mode === 'perpanjang' && t.tipe === 'beli' ? '<div class="hb-info">Username ini adalah akun Anda yang sudah ada. Pembayaran ini akan memperpanjang masa aktifnya.</div>' : '');
+    var h = tutupBtn();
+    h += '<h3 id="hnb-judul">Scan QRIS untuk membayar</h3>';
+    h += '<p class="hb-sub">Paket ' + esc(t.paket_nama.split(' / ').pop()) + (t.jam ? '' : ' (' + t.hari + ' hari)') + ' untuk akun <b>' + esc(t.username) + '</b></p>';
+    if (D.metode.length > 1) h += '<p class="hb-sub" style="margin-top:-10px">Cara bayar: <b>' + esc(t.metode_nama || '') + '</b></p>';
+    if (t.diskon > 0 && !t.referral) h += '<p class="hb-sub" style="margin-top:-10px">🎟️ Voucher <b>' + esc(t.voucher) + '</b>: potongan ' + rp(t.diskon) + ' (' + Math.round(t.diskon * 100 / Math.max(1, t.harga)) + '%)</p>'; // [HN-VOUCHER]
+    if (t.referral && t.diskon > 0) h += '<p class="hb-sub" style="margin-top:-10px">🤝 Kode referral <b>' + esc(t.referral) + '</b>: diskon ' + rp(t.diskon) + ' (' + (Math.round(t.diskon * 1000 / Math.max(1, t.harga)) / 10).toLocaleString('id-ID') + '%)</p>'; // [HN-REFERRAL] [HN-REFERRAL-ACAK]
+    else if (t.referral) h += '<p class="hb-sub" style="margin-top:-10px">🤝 Kode referral <b>' + esc(t.referral) + '</b> tercatat</p>'; // [HN-REFERRAL-VIP]
+    h += '<div class="hb-qr">' + q.createSvgTag({ cellSize: 4, margin: 2, scalable: true, alt: 'QRIS ' + rp(t.nominal) }) + '</div>';
+    h += '<div class="hb-jml"><small style="margin-top:14px">Bayar tepat</small><span class="hb-angka">' + angka(t) + '</span>';
+    h += '<p class="hb-catat">3 angka terakhir adalah kode unik pesanan Anda. Jika aplikasi meminta nominal, isi persis ' + rp(t.nominal) + '.</p></div>';
+    h += info;
+    h += '<div class="hb-bar"><i id="hnb-bar" style="width:100%"></i></div>';
+    h += '<div class="hb-tunggu"><span id="hnb-st"><i class="hb-titik"></i>Menunggu pembayaran</span><b id="hnb-sisa"></b></div>';
+    h += '<p class="hb-lambat" id="hnb-lambat"' + (t.kasir_online === false ? '' : ' hidden') + '>Konfirmasi otomatis sedang lambat. Setelah membayar, tekan <b>Saya sudah bayar</b>.</p>';
+    h += '<button type="button" class="hb-btn" data-aksi="klaim" id="hnb-klaim"' + (t.klaim || t.kasir_online === false ? '' : ' hidden') + (t.klaim ? ' disabled' : '') + '>' + (t.klaim ? 'Sedang dicek…' : 'Saya sudah bayar') + '</button>';
+    h += '<button type="button" class="hb-btn hb-dua" data-aksi="unduh">Simpan gambar QR</button>';
+    h += '<button type="button" class="hb-btn hb-dua" data-aksi="batal">Batalkan pembayaran</button>';
+    isi.innerHTML = h;
+    if (t.klaim) tandaiKlaim();
+    st._mulai = 0; hitung(); st.tHitung = setInterval(hitung, 1000);
+    st.tPoll = setInterval(cekStatus, 2000);
+    // Tombol "Saya sudah bayar" muncul setelah 12 detik (cukup untuk konfirmasi otomatis biasa)
+    st.tKlaim = setTimeout(function () { var b = document.getElementById('hnb-klaim'); if (b) b.hidden = false; }, 12000);
+  }
+
+  function tandaiKlaim() {
+    var b = document.getElementById('hnb-klaim'), ss = document.getElementById('hnb-st');
+    if (b) { b.hidden = false; b.disabled = true; b.textContent = 'Sedang dicek…'; }
+    if (ss) ss.innerHTML = '<i class="hb-titik"></i>Pembayaran sedang dicek, biasanya kurang dari 1 menit. Halaman ini berubah otomatis.';
+  }
+
+  function klaim(btn) {
+    if (!st.tagihan) return;
+    btn.disabled = true; btn.textContent = 'Mengirim…';
+    api({ action: 'klaim', kode: st.tagihan.kode }).then(function (r) {
+      if (r.status === 'success' && r.tagihan && r.tagihan.status === 'lunas') { simpan(''); st.tagihan = r.tagihan; return layarSukses(r.tagihan); }
+      if (r.status !== 'success') { btn.disabled = false; btn.textContent = 'Saya sudah bayar'; return; }
+      st.tagihan.klaim = true; tandaiKlaim();
+    });
+  }
+
+  function hitung() {
+    var t = st.tagihan; if (!t) return;
+    t.sisa_detik = Math.max(0, t.sisa_detik - (st._mulai ? 1 : 0)); st._mulai = 1;
+    var s = t.sisa_detik, el = document.getElementById('hnb-sisa'), bar = document.getElementById('hnb-bar');
+    if (el) el.textContent = Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2);
+    if (bar) bar.style.width = (100 * s / (D.menit * 60)) + '%';
+    if (s <= 0) {
+      var ss = document.getElementById('hnb-st');
+      if (ss) ss.textContent = 'Waktu habis. Sudah membayar? Tunggu sebentar, pembayaran tetap kami proses.';
+      clearInterval(st.tHitung); clearInterval(st.tPoll); st.tPoll = setInterval(cekStatus, st.tagihan && st.tagihan.klaim ? 3000 : 6000);
+      var kb = document.getElementById('hnb-klaim'); if (kb) kb.hidden = false;
+    }
+  }
+
+  function cekStatus() {
+    if (!st.tagihan || st.sedangCek) return;
+    st.sedangCek = true;
+    api({ action: 'status', kode: st.tagihan.kode }).then(function (r) {
+      st.sedangCek = false;
+      if (r.status !== 'success' || !st.tagihan) return;
+      var t = r.tagihan;
+      if (t.status === 'menunggu' || t.status === 'waktu_habis') {
+        var l = document.getElementById('hnb-lambat'), kb = document.getElementById('hnb-klaim');
+        if (l) l.hidden = t.kasir_online !== false;
+        if (t.kasir_online === false && kb) kb.hidden = false;
+      }
+      if (t.status === 'lunas') { simpan(''); st.tagihan = t; layarSukses(t); }
+      else if (t.status === 'perlu_cek') { simpan(''); layarPesan('Pembayaran diterima', t.pesan); }
+      else if (t.status === 'kedaluwarsa' || t.status === 'batal') { simpan(''); st.tagihan = null; layarForm('Tagihan sudah tidak berlaku. Silakan buat tagihan baru.'); }
+    });
+  }
+
+  function baris(label, nilai, salin) {
+    return '<div><span>' + label + '</span><span style="display:flex;align-items:center;gap:8px;min-width:0"><b>' + esc(nilai) + '</b>' + (salin ? '<button type="button" class="hb-salin" data-salin="' + esc(nilai) + '">Salin</button>' : '') + '</span></div>';
+  }
+
+  function layarSukses(t) {
+    berhenti();
+    var a = t.akun || {}, beli = D.mode === 'beli';
+    var h = tutupBtn() + '<div class="hb-ok" aria-hidden="true">&#10003;</div>';
+    h += '<h3 id="hnb-judul">' + (a.mode === 'perpanjang' ? 'Masa aktif diperpanjang' : 'Pembayaran berhasil, akun aktif') + '</h3>';
+    h += '<p class="hb-sub">' + (a.mode === 'perpanjang' ? 'Ditambah ' + (a.tambah_jam ? a.tambah_jam + ' jam' : a.tambah_hari + ' hari') + '. Koneksi Anda tidak perlu diubah.' : 'Simpan detail akun ini. Gunakan di aplikasi ' + esc(D.merek) + ' atau dashboard.') + '</p>';
+    h += '<div class="hb-rinci">';
+    h += baris('Username', a.username, true);
+    if (a.password) h += baris('Password', a.password, true);
+    h += baris('Server', a.server, true) + baris('Port', String(a.port), true) + baris('Aktif sampai', a.aktif_sampai, false);
+    h += '</div>';
+    if (a.port_berubah) h += '<div class="hb-info">Port lama Anda sudah dipakai pengguna lain, jadi akun memakai port baru: <b>' + esc(a.port) + '</b>. Perbarui port di aplikasi Anda.</div>';
+    if (a.password) h += '<button type="button" class="hb-btn hb-dua" data-aksi="salinsemua">Salin semua detail akun</button>';
+    var linkApp = a.app_link || D.app, linkGrup = a.grup_link || '';
+    if (beli && (linkApp || linkGrup)) {
+      h += '<div class="hb-langkah"><b>Langkah berikutnya</b>';
+      if (D.situs === 'hnproxy' && t.kode) h += '<a class="hb-btn hb-tg" style="text-decoration:none;display:flex;align-items:center;justify-content:center;text-align:center" href="/tg_hubung?k=' + encodeURIComponent(t.kode) + '" target="_blank" rel="noopener">Hubungkan Telegram</a>'; // [HN-TG-BELI]
+      if (linkApp) h += '<a class="hb-btn" style="text-decoration:none" href="' + esc(linkApp) + '" target="_blank" rel="noopener">Unduh aplikasi ' + esc(D.merek === 'HNPROXY' ? 'HNPROXY2' : D.merek) + '</a>';
+      var grupWa = D.situs !== 'hnproxy' /* [SP-BAYAR] */ || /chat\.whatsapp\.com|wa\.me|whatsapp/i.test(linkGrup); // [HN-LINK-SKIEE] SKIEE: grup WhatsApp
+      if (linkGrup) h += '<a class="hb-btn' + (grupWa ? '' : ' hb-tg') + '" style="text-decoration:none' + (grupWa ? ';background:#16A34A;border-color:#16A34A;color:#fff' : '') + '" href="' + esc(linkGrup) + '" target="_blank" rel="noopener">' + (grupWa ? 'Gabung grup WhatsApp pengguna' : 'Gabung grup Telegram pengguna') + '</a>';
+      h += '</div>';
+    }
+    if (t && t.kode) h += '<a class="hb-btn hb-dua" style="text-decoration:none;display:flex;align-items:center;justify-content:center" href="/hn_invoice.php?k=' + encodeURIComponent(t.kode) + '" target="_blank" rel="noopener">Unduh invoice (PDF)</a>'; // [HN-INVOICE]
+    h += '<button type="button" class="hb-btn' + (beli && (linkApp || linkGrup) ? ' hb-dua' : '') + '" data-aksi="' + (beli ? 'masuk' : 'muatulang') + '">' + (beli ? 'Masuk ke dashboard' : 'Selesai') + '</button>';
+    isi.innerHTML = h;
+    st.akun = a;
+  }
+
+  function layarPesan(judul, pesan) {
+    berhenti();
+    isi.innerHTML = tutupBtn() + '<h3 id="hnb-judul">' + esc(judul) + '</h3><p class="hb-sub">' + esc(pesan) + '</p><button type="button" class="hb-btn" data-aksi="tutup">Tutup</button>';
+  }
+
+  function unduhQR() {
+    var t = st.tagihan; if (!t) return;
+    var q = gambarQR(t.qris), n = q.getModuleCount(), sel = 10, tepi = 40, lebar = n * sel + tepi * 2, tinggi = lebar + 90;
+    var c = document.createElement('canvas'); c.width = lebar; c.height = tinggi;
+    var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, lebar, tinggi); x.fillStyle = '#000';
+    for (var r = 0; r < n; r++) for (var k = 0; k < n; k++) if (q.isDark(r, k)) x.fillRect(tepi + k * sel, tepi + r * sel, sel, sel);
+    x.textAlign = 'center'; x.font = 'bold 34px sans-serif'; x.fillText(rp(t.nominal), lebar / 2, lebar + 30);
+    x.font = '20px sans-serif'; x.fillStyle = '#444'; x.fillText((t.merek || D.merek) + '  ' + t.paket_nama.split(' / ').pop() + '  ' + t.username, lebar / 2, lebar + 66);
+    var a = document.createElement('a'); a.href = c.toDataURL('image/png'); a.download = 'QRIS-' + (t.merek || D.merek) + '-' + t.nominal + '.png';
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+
+  function salin(teks, tombol) {
+    var ok = function () { if (tombol) { var l = tombol.textContent; tombol.textContent = 'Tersalin'; setTimeout(function () { tombol.textContent = l; }, 1200); } };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(teks).then(ok, ok);
+    else { var ta = document.createElement('textarea'); ta.value = teks; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} ta.remove(); ok(); }
+  }
+
+  function masukDashboard() {
+    var a = st.akun || {};
+    document.querySelectorAll('input[name="username"]').forEach(function (e) { e.value = a.username || ''; });
+    document.querySelectorAll('input[name="password"]').forEach(function (e) { e.value = a.password || ''; });
+    tutup();
+    if (typeof window.openLoginModal === 'function') window.openLoginModal(); // vip-proxy.web.id
+    else if (window.innerWidth < 1024 && typeof window.openMobileLogin === 'function') window.openMobileLogin();
+    else { var f = document.getElementById('login_form') || document.getElementById('masuk'); /* [SP-BAYAR] super-proxy.web.id */ if (f) f.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+  }
+
+  function tutup() { berhenti(); root.classList.remove('buka'); document.documentElement.classList.remove('hnb-terbuka'); document.documentElement.style.overflow = ''; }
+
+  isi.addEventListener('click', function (e) {
+    var b = e.target.closest('button,[data-aksi]'); if (!b) return;
+    if (b.dataset.pkt) { bacaForm(); st.paket = b.dataset.pkt; layarForm(); return; }
+    if (b.dataset.metode) { bacaForm(); st.metode = b.dataset.metode; try { localStorage.setItem('hnb_metode', st.metode); } catch (e) {} layarForm(); return; }
+    if (b.dataset.mata) {
+      var inp = document.getElementById(b.dataset.mata), lihat = inp.type === 'password';
+      st.lihat[b.dataset.mata] = lihat; inp.type = lihat ? 'text' : 'password';
+      b.innerHTML = lihat ? MATA_TUTUP : MATA; b.setAttribute('aria-pressed', lihat); b.setAttribute('aria-label', lihat ? 'Sembunyikan password' : 'Lihat password');
+      inp.focus(); return;
+    }
+    if (b.dataset.salin != null) return salin(b.dataset.salin, b);
+    switch (b.dataset.aksi) {
+      case 'tutup': return tutup();
+      case 'lanjut': return lanjut(b);
+      case 'voucher': return cekVoucher(b); // [HN-VOUCHER]
+      case 'unduh': return unduhQR();
+      case 'klaim': return klaim(b);
+      case 'batal':
+        if (st.tagihan) api({ action: 'batal', kode: st.tagihan.kode });
+        simpan(''); st.tagihan = null; st.form = {}; return tutup(); // kembali ke halaman awal
+      case 'salinsemua':
+        var a = st.akun || {};
+        return salin(D.merek + '\nUsername: ' + a.username + '\nPassword: ' + a.password + '\nServer: ' + a.server + '\nPort: ' + a.port + '\nAktif sampai: ' + a.aktif_sampai, b);
+      case 'masuk': return masukDashboard();
+      case 'muatulang': tutup(); return location.reload();
+    }
   });
+  isi.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.id === 'hnb-v') { e.preventDefault(); var bv = isi.querySelector('[data-aksi=voucher]'); if (bv) cekVoucher(bv); return; } if (e.key === 'Enter' && e.target.classList.contains('hb-in')) { var b = isi.querySelector('[data-aksi=lanjut]'); if (b) lanjut(b); } });
+  root.addEventListener('click', function (e) { if (e.target === root && !st.tagihan) tutup(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && root.classList.contains('buka')) tutup(); });
+  // Pelanggan kembali dari aplikasi pembayaran: langsung cek, jangan menunggu jadwal berikutnya.
+  function cekSegera() { if (root.classList.contains('buka') && st.tagihan && document.visibilityState !== 'hidden') { st.sedangCek = false; cekStatus(); } }
+  document.addEventListener('visibilitychange', cekSegera);
+  window.addEventListener('focus', cekSegera);
+  window.addEventListener('pageshow', cekSegera);
 
-  if (error) return alert('Gagal daftar: ' + error.message);
-  alert('Pendaftaran diproses. Cek email kamu untuk konfirmasi.');
-  form.reset();
-}
+  window.hnBayar = {
+    buka: function (opsi) {
+      tema(); root.classList.add('buka'); document.documentElement.classList.add('hnb-terbuka'); document.documentElement.style.overflow = 'hidden';
+      if (opsi && opsi.paket) st.paket = opsi.paket;
+      var kode = ambil();
+      if (st.tagihan && st.tagihan.status === 'menunggu') return layarBayar();
+      if (!kode) return layarForm();
+      isi.innerHTML = tutupBtn() + '<p class="hb-sub" style="margin-top:8px">Memuat pesanan sebelumnya…</p>';
+      api({ action: 'status', kode: kode }).then(function (r) {
+        var t = r.status === 'success' ? r.tagihan : null;
+        if (t && (t.status === 'menunggu' || t.status === 'waktu_habis') && t.qris) { st.tagihan = t; st._mulai = 0; return layarBayar(); }
+        if (t && t.status === 'lunas') { simpan(''); return layarSukses(t); }
+        simpan(''); layarForm();
+      });
+    },
+    tutup: tutup
+  };
 
-async function demoLogin(event) {
-  event.preventDefault();
-  const form = event.target;
-  const email = form.querySelector('input[type="email"]').value;
-  const password = form.querySelector('input[type="password"]').value;
-
-  const { error } = await db.auth.signInWithPassword({ email, password });
-
-  if (error) return alert('Gagal login: ' + error.message);
-  alert('Login berhasil!');
-}
+  // Lanjutkan otomatis bila pembeli kembali dari aplikasi pembayaran dengan pesanan yang belum selesai.
+  if (ambil()) document.addEventListener('DOMContentLoaded', function () { window.hnBayar.buka(); });
+  // [HN-REFERRAL] Datang dari link ajakan: jendela Beli langsung terbuka dengan kode referral & diskonnya.
+  else if (D.mode === 'beli' && /[?&]ref=/i.test(location.search) && refAwal()) /* [HN-REFERRAL-VIP] */ document.addEventListener('DOMContentLoaded', function () {
+    api({ action: 'voucher', voucher: refAwal(), username: '', tipe: 'beli' }).then(function (r) {
+      if (r && r.status === 'success') { st.vou = r.voucher; st.form = { v: r.voucher.kode }; window.hnBayar.buka(); }
+      else { try { localStorage.removeItem('hnb_ref'); } catch (e) {} }
+    });
+  });
+  // Dashboard tanpa tombol khusus: tampilkan tombol mengambang.
+  if (D.mode === 'perpanjang') document.addEventListener('DOMContentLoaded', function () {
+    if (document.querySelector('[data-hnb-tombol]')) return;
+    var t = document.createElement('button'); t.type = 'button'; t.className = 'hnb-tombol-apung'; t.textContent = 'Perpanjang masa aktif';
+    t.onclick = function () { window.hnBayar.buka(); }; document.body.appendChild(t);
+  });
+})();
 </script>
 </body>
 </html>
