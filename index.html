@@ -1,140 +1,267 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090816">
-<title>RIYZ PROXY | Network Platform</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100b1c">
+<title>RIYZ PROXY - Secure Your Connection</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#090816;color:#fff;font-family:Arial,sans-serif}
-header{padding:20px 7%;display:flex;justify-content:space-between;align-items:center;background:#100d20;border-bottom:1px solid #302447}
-.logo{font-size:24px;font-weight:900;color:#a78bfa}
-nav{display:flex;gap:18px}
-nav a{color:#ddd;text-decoration:none;font-size:13px}
-.hero{text-align:center;padding:85px 7%;background:radial-gradient(ellipse at top,#38235d,#090816 70%)}
-.tag{color:#c4b5fd;border:1px solid #7050a8;border-radius:30px;padding:9px 15px;font-size:12px}
-h1{font-size:clamp(38px,8vw,65px);margin:30px 0 15px}
-h1 span{color:#a78bfa}
-.hero p{max-width:550px;margin:auto;color:#aaa;line-height:1.8}
-.btn{display:inline-block;background:#8655ed;color:white;padding:14px 23px;border-radius:9px;text-decoration:none;margin:25px 5px 0;font-weight:bold}
-.btn.alt{background:#211a34;border:1px solid #59447d}
-section{padding:60px 7%}
-.heading{text-align:center;margin-bottom:30px}
-.heading p{color:#aaa;margin-top:10px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:17px}
-.card{background:#171327;border:1px solid #302640;border-radius:15px;padding:24px}
-.card .icon{font-size:29px;margin-bottom:15px}
-.card h3{margin-bottom:12px}
-.card p{color:#aaa;font-size:14px;line-height:1.8}
-.status{font-size:12px;color:#86efac;margin-top:16px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin-bottom:35px}
-.stat{background:#171327;border:1px solid #302640;padding:20px;border-radius:13px}
-.stat strong{display:block;color:#c4b5fd;font-size:25px;margin-bottom:8px}
-.stat small{color:#aaa}
-.dark{background:#100d20}
-.cta{text-align:center;padding:40px;background:#1b1530;border:1px solid #49356d;border-radius:17px}
-footer{text-align:center;padding:28px;color:#888;border-top:1px solid #302640;font-size:13px}
-@media(max-width:600px){header{padding:18px 5%}nav{gap:10px}nav a{font-size:11px}.hero{padding:65px 6%}section{padding:48px 6%}}
+:root {
+  --bg:#0b0812;
+  --panel:#171122;
+  --purple:#9b5cff;
+  --light:#c5a1ff;
+  --text:#f5f0ff;
+  --muted:#a69bb8;
+  --border:#302341;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 7%;
+  border-bottom:1px solid var(--border);
+}
+.logo {font-size:22px;font-weight:bold;color:var(--light)}
+nav {display:flex;gap:20px;align-items:center}
+a {color:var(--text);text-decoration:none}
+button {
+  border:0;
+  border-radius:9px;
+  padding:12px 18px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.primary {background:var(--purple);color:white}
+.secondary {background:#291b3d;color:white}
+.container {max-width:1050px;margin:auto;padding:45px 20px}
+.hero {text-align:center;padding:65px 15px}
+.hero h1 {font-size:42px;margin:10px 0}
+.hero h1 span {color:var(--purple)}
+.hero p {color:var(--muted);line-height:1.7}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:16px;
+  margin-top:25px;
+}
+.card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:22px;
+}
+.card h3 {color:var(--light)}
+.card p {color:var(--muted);line-height:1.6}
+.auth-wrap {
+  max-width:420px;
+  margin:35px auto;
+  padding:0 18px;
+}
+.auth {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:25px;
+}
+.auth h2 {text-align:center;margin-top:5px}
+.auth p {text-align:center;color:var(--muted)}
+.field {margin:17px 0}
+.field label {display:block;margin-bottom:8px}
+.field input {
+  width:100%;
+  padding:14px;
+  border:1px solid var(--border);
+  border-radius:9px;
+  background:#0d0915;
+  color:white;
+  outline:none;
+}
+.field input:focus {border-color:var(--purple)}
+.auth button {width:100%;margin-top:10px}
+.auth-switch {text-align:center;margin-top:20px}
+.auth-switch a {color:var(--light)}
+.page {display:none}
+.page.active {display:block}
+.notice {
+  background:#211832;
+  border:1px solid var(--border);
+  padding:13px;
+  border-radius:10px;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.6;
+}
+footer {
+  text-align:center;
+  padding:30px 15px;
+  border-top:1px solid var(--border);
+  color:var(--muted);
+  margin-top:50px;
+}
+.menu {display:flex;gap:10px}
+@media(max-width:600px) {
+  header {padding:15px;flex-wrap:wrap;gap:12px}
+  nav {gap:12px;font-size:13px}
+  .hero h1 {font-size:32px}
+  .container {padding:30px 16px}
+}
 </style>
 </head>
 <body>
+
 <header>
-<div class="logo">RIYZ <span>PROXY</span></div>
-<nav>
-<a href="#beranda">Beranda</a>
-<a href="#layanan">Layanan</a>
-<a href="#fitur">Fitur</a>
-</nav>
+  <div class="logo">RIYZ PROXY</div>
+  <nav>
+    <a href="#" onclick="showPage('home')">Beranda</a>
+    <a href="#layanan">Layanan</a>
+    <button class="secondary" onclick="showPage('login')">Login</button>
+    <button class="primary" onclick="showPage('register')">Daftar</button>
+  </nav>
 </header>
 
 <main>
-<section class="hero" id="beranda">
-<div class="tag">● RIYZ NETWORK PLATFORM</div>
-<h1>Secure Your<br><span>Connection.</span></h1>
-<p>Platform pengelolaan layanan jaringan dengan sistem modern, keamanan akun, dan pengalaman pengguna yang mudah.</p>
-<a href="#layanan" class="btn">Jelajahi layanan</a>
-<a href="#fitur" class="btn alt">Pelajari fitur</a>
+<section id="home" class="page active">
+  <div class="hero">
+    <h1>RIYZ <span>PROXY</span></h1>
+    <h2>Secure Your Connection.</h2>
+    <p>Platform pengelolaan layanan proxy dengan informasi layanan yang jelas dan mudah digunakan.</p>
+    <button class="primary" onclick="showPage('register')">Mulai Sekarang</button>
+    <button class="secondary" onclick="showPage('login')">Masuk Akun</button>
+  </div>
+
+  <div class="container" id="layanan">
+    <h2>Layanan Kami</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>HTTP / HTTPS</h3>
+        <p>Informasi layanan proxy HTTP dan HTTPS.</p>
+      </div>
+      <div class="card">
+        <h3>SOCKS5</h3>
+        <p>Informasi layanan proxy SOCKS5.</p>
+      </div>
+      <div class="card">
+        <h3>Monitoring</h3>
+        <p>Rencana pemantauan status layanan.</p>
+      </div>
+    </div>
+
+    <h2>Fitur Platform</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Dashboard Pengguna</h3>
+        <p>Rencana pengelolaan akun pengguna.</p>
+      </div>
+      <div class="card">
+        <h3>Panel Admin</h3>
+        <p>Rencana pengelolaan layanan oleh admin.</p>
+      </div>
+      <div class="card">
+        <h3>Pembayaran</h3>
+        <p>Integrasi pembayaran resmi direncanakan.</p>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section id="layanan">
-<div class="heading">
-<h2>Layanan Jaringan</h2>
-<p>Kenali layanan yang tersedia di RIYZ PROXY.</p>
-</div>
-<div class="grid">
-<div class="card">
-<div class="icon">🌐</div>
-<h3>HTTP / HTTPS</h3>
-<p>Informasi layanan proxy untuk koneksi jaringan yang sah dan terkelola.</p>
-<div class="status">Informasi layanan</div>
-</div>
-<div class="card">
-<div class="icon">🔐</div>
-<h3>SOCKS5</h3>
-<p>Informasi koneksi SOCKS5 dengan pengelolaan akses dan autentikasi.</p>
-<div class="status">Informasi layanan</div>
-</div>
-<div class="card">
-<div class="icon">📊</div>
-<h3>Monitoring</h3>
-<p>Rencana pemantauan status server dan penggunaan layanan.</p>
-<div class="status">Segera tersedia</div>
-</div>
-</div>
+<section id="login" class="page">
+  <div class="auth-wrap">
+    <div class="auth">
+      <h2>Login RIYZ PROXY</h2>
+      <p>Masuk ke akun kamu</p>
+      <form onsubmit="demoLogin(event)">
+        <div class="field">
+          <label>Email</label>
+          <input type="email" placeholder="nama@email.com" required autocomplete="username">
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <input type="password" placeholder="Masukkan password" required autocomplete="current-password">
+        </div>
+        <button class="primary" type="submit">Login</button>
+      </form>
+      <div class="auth-switch">
+        Belum punya akun?
+        <a href="#" onclick="showPage('register')">Daftar sekarang</a>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section class="dark" id="fitur">
-<div class="heading">
-<h2>Fitur Platform</h2>
-<p>Pengelolaan akun dan layanan dalam satu tempat.</p>
-</div>
-<div class="grid">
-<div class="card">
-<div class="icon">👤</div>
-<h3>Dashboard Pengguna</h3>
-<p>Informasi profil, paket, status layanan, dan riwayat aktivitas.</p>
-</div>
-<div class="card">
-<div class="icon">🛡️</div>
-<h3>Panel Admin</h3>
-<p>Pengelolaan pengguna, layanan, paket, dan laporan.</p>
-</div>
-<div class="card">
-<div class="icon">💳</div>
-<h3>Pembayaran Otomatis</h3>
-<p>Rencana integrasi pembayaran digital dan verifikasi transaksi.</p>
-</div>
-<div class="card">
-<div class="icon">🔒</div>
-<h3>Keamanan Akun</h3>
-<p>Pengelolaan sesi, kontrol akses, dan perlindungan data.</p>
-</div>
-</div>
-</section>
-
-<section>
-<div class="heading">
-<h2>Status Pengembangan</h2>
-<p>Informasi tahapan pembangunan RIYZ PROXY.</p>
-</div>
-<div class="stats">
-<div class="stat"><strong>01</strong><small>Frontend</small></div>
-<div class="stat"><strong>02</strong><small>Backend</small></div>
-<div class="stat"><strong>03</strong><small>Database</small></div>
-<div class="stat"><strong>04</strong><small>Payment</small></div>
-</div>
-<div class="cta">
-<h2>Selamat datang di RIYZ PROXY</h2>
-<p style="color:#aaa;margin-top:12px">Platform layanan jaringan dalam pengembangan.</p>
-<a class="btn" href="mailto:admin@riyz-proxy.my.id">Hubungi Admin</a>
-</div>
+<section id="register" class="page">
+  <div class="auth-wrap">
+    <div class="auth">
+      <h2>Buat Akun</h2>
+      <p>Daftar RIYZ PROXY</p>
+      <form onsubmit="demoRegister(event)">
+        <div class="field">
+          <label>Username</label>
+          <input type="text" placeholder="Buat username" required minlength="3" autocomplete="username">
+        </div>
+        <div class="field">
+          <label>Email</label>
+          <input type="email" placeholder="nama@email.com" required autocomplete="email">
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <input type="password" id="password" placeholder="Minimal 8 karakter" required minlength="8" autocomplete="new-password">
+        </div>
+        <div class="field">
+          <label>Konfirmasi Password</label>
+          <input type="password" id="confirmPassword" placeholder="Ulangi password" required minlength="8" autocomplete="new-password">
+        </div>
+        <button class="primary" type="submit">Daftar Akun</button>
+      </form>
+      <div class="auth-switch">
+        Sudah punya akun?
+        <a href="#" onclick="showPage('login')">Login</a>
+      </div>
+    </div>
+  </div>
 </section>
 </main>
 
 <footer>
-© 2026 RIYZ PROXY. Hak cipta dilindungi.
-<p style="margin-top:8px">Platform informasi layanan jaringan.</p>
+  <strong>RIYZ PROXY</strong>
+  <p>Secure Your Connection.</p>
+  <p>© 2026 RIYZ PROXY. All rights reserved.</p>
 </footer>
+
+<script>
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(section => {
+    section.classList.remove('active');
+  });
+  document.getElementById(page).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function demoRegister(event) {
+  event.preventDefault();
+  const password = document.getElementById('password').value;
+  const confirm = document.getElementById('confirmPassword').value;
+
+  if(password !== confirm) {
+    alert('Konfirmasi password tidak cocok.');
+    return;
+  }
+
+  alert('Tampilan pendaftaran berhasil diuji. Akun belum disimpan karena backend belum terpasang.');
+}
+
+function demoLogin(event) {
+  event.preventDefault();
+  alert('Tampilan login berhasil diuji. Login belum aktif karena backend belum terpasang.');
+}
+</script>
 </body>
 </html>
