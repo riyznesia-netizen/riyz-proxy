@@ -3,7 +3,6 @@
 
 <script>
 const SUPABASE_URL = "https://aklmoqhptmyqfmmvjejy.supabase.co";
-
 const SUPABASE_KEY = "sb_publishable_M4eC9obD7UymGZ3pbRWsBA_Tjrpiwhq";
 
 const client = window.supabase.createClient(
@@ -11,7 +10,6 @@ const client = window.supabase.createClient(
   SUPABASE_KEY
 );
 
-// Navigasi halaman
 function showPage(page) {
   document.querySelectorAll('.page').forEach(section => {
     section.classList.remove('active');
@@ -21,7 +19,6 @@ function showPage(page) {
   window.scrollTo(0, 0);
 }
 
-// Pendaftaran akun
 async function demoRegister(event) {
   event.preventDefault();
 
@@ -48,22 +45,19 @@ async function demoRegister(event) {
 
   try {
     const { data, error } = await client.auth.signUp({
-      email: email,
-      password: password,
+      email,
+      password,
       options: {
-        data: {
-          username: username
-        }
+        data: { username }
       }
     });
 
     if (error) throw error;
 
-    if (data.session) {
-      alert('Pendaftaran berhasil! Kamu sudah login.');
-    } else {
-      alert('Pendaftaran berhasil! Silakan cek email untuk verifikasi akun.');
-    }
+    alert(data.session
+      ? 'Pendaftaran berhasil! Kamu sudah login.'
+      : 'Pendaftaran berhasil! Silakan cek email untuk verifikasi akun.'
+    );
 
     showPage('login');
 
@@ -72,7 +66,6 @@ async function demoRegister(event) {
   }
 }
 
-// Login akun
 async function demoLogin(event) {
   event.preventDefault();
 
@@ -86,8 +79,8 @@ async function demoLogin(event) {
 
   try {
     const { data, error } = await client.auth.signInWithPassword({
-      email: email,
-      password: password
+      email,
+      password
     });
 
     if (error) throw error;
