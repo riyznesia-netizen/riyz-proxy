@@ -1,94 +1,289 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100b1c">
+<title>RIYZ PROXY - Secure Your Connection</title>
+<style>
+:root {
+  --bg:#0b0812;
+  --panel:#171122;
+  --purple:#9b5cff;
+  --light:#c5a1ff;
+  --text:#f5f0ff;
+  --muted:#a69bb8;
+  --border:#302341;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 7%;
+  border-bottom:1px solid var(--border);
+}
+.logo {font-size:22px;font-weight:bold;color:var(--light)}
+nav {display:flex;gap:20px;align-items:center}
+a {color:var(--text);text-decoration:none}
+button {
+  border:0;
+  border-radius:9px;
+  padding:12px 18px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.primary {background:var(--purple);color:white}
+.secondary {background:#291b3d;color:white}
+.container {max-width:1050px;margin:auto;padding:45px 20px}
+.hero {text-align:center;padding:65px 15px}
+.hero h1 {font-size:42px;margin:10px 0}
+.hero h1 span {color:var(--purple)}
+.hero p {color:var(--muted);line-height:1.7}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:16px;
+  margin-top:25px;
+}
+.card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:22px;
+}
+.card h3 {color:var(--light)}
+.card p {color:var(--muted);line-height:1.6}
+.auth-wrap {
+  max-width:420px;
+  margin:35px auto;
+  padding:0 18px;
+}
+.auth {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:25px;
+}
+.auth h2 {text-align:center;margin-top:5px}
+.auth p {text-align:center;color:var(--muted)}
+.field {margin:17px 0}
+.field label {display:block;margin-bottom:8px}
+.field input {
+  width:100%;
+  padding:14px;
+  border:1px solid var(--border);
+  border-radius:9px;
+  background:#0d0915;
+  color:white;
+  outline:none;
+}
+.field input:focus {border-color:var(--purple)}
+.auth button {width:100%;margin-top:10px}
+.auth-switch {text-align:center;margin-top:20px}
+.auth-switch a {color:var(--light)}
+.page {display:none}
+.page.active {display:block}
+.notice {
+  background:#211832;
+  border:1px solid var(--border);
+  padding:13px;
+  border-radius:10px;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.6;
+}
+footer {
+  text-align:center;
+  padding:30px 15px;
+  border-top:1px solid var(--border);
+  color:var(--muted);
+  margin-top:50px;
+}
+.menu {display:flex;gap:10px}
+@media(max-width:600px) {
+  header {padding:15px;flex-wrap:wrap;gap:12px}
+  nav {gap:12px;font-size:13px}
+  .hero h1 {font-size:32px}
+  .container {padding:30px 16px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">RIYZ PROXY</div>
+  <nav>
+    <a href="#" onclick="showPage('home')">Beranda</a>
+    <a href="#layanan" onclick="showPage('home')">Layanan</a>
+    <button class="secondary" onclick="showPage('login')">Login</button>
+    <button class="primary" onclick="showPage('register')">Daftar</button>
+  </nav>
+</header>
+
+<main>
+<section id="home" class="page active">
+  <div class="hero">
+    <h1>RIYZ <span>PROXY</span></h1>
+    <h2>Secure Your Connection.</h2>
+    <p>Platform pengelolaan layanan proxy dengan informasi layanan yang jelas dan mudah digunakan.</p>
+    <button class="primary" onclick="showPage('register')">Mulai Sekarang</button>
+    <button class="secondary" onclick="showPage('login')">Masuk Akun</button>
+  </div>
+
+  <div class="container" id="layanan">
+    <h2>Layanan Kami</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>HTTP / HTTPS</h3>
+        <p>Informasi layanan proxy HTTP dan HTTPS.</p>
+      </div>
+      <div class="card">
+        <h3>SOCKS5</h3>
+        <p>Informasi layanan proxy SOCKS5.</p>
+      </div>
+      <div class="card">
+        <h3>Monitoring</h3>
+        <p>Rencana pemantauan status layanan.</p>
+      </div>
+    </div>
+
+    <h2>Fitur Platform</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Dashboard Pengguna</h3>
+        <p>Rencana pengelolaan akun pengguna.</p>
+      </div>
+      <div class="card">
+        <h3>Panel Admin</h3>
+        <p>Rencana pengelolaan layanan oleh admin.</p>
+      </div>
+      <div class="card">
+        <h3>Pembayaran</h3>
+        <p>Integrasi pembayaran resmi direncanakan.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="login" class="page">
+  <div class="auth-wrap">
+    <div class="auth">
+      <h2>Login RIYZ PROXY</h2>
+      <p>Masuk ke akun kamu</p>
+      <form onsubmit="demoLogin(event)">
+        <div class="field">
+          <label>Email</label>
+          <input type="email" placeholder="nama@email.com" required autocomplete="username">
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <input type="password" placeholder="Masukkan password" required autocomplete="current-password">
+        </div>
+        <button class="primary" type="submit">Login</button>
+      </form>
+      <div class="auth-switch">
+        Belum punya akun?
+        <a href="#" onclick="showPage('register')">Daftar sekarang</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="register" class="page">
+  <div class="auth-wrap">
+    <div class="auth">
+      <h2>Buat Akun</h2>
+      <p>Daftar RIYZ PROXY</p>
+      <form onsubmit="demoRegister(event)">
+        <div class="field">
+          <label>Username</label>
+          <input type="text" placeholder="Buat username" required minlength="3" autocomplete="username">
+        </div>
+        <div class="field">
+          <label>Email</label>
+          <input type="email" placeholder="nama@email.com" required autocomplete="email">
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <input type="password" id="password" placeholder="Minimal 8 karakter" required minlength="8" autocomplete="new-password">
+        </div>
+        <div class="field">
+          <label>Konfirmasi Password</label>
+          <input type="password" id="confirmPassword" placeholder="Ulangi password" required minlength="8" autocomplete="new-password">
+        </div>
+        <button class="primary" type="submit">Daftar Akun</button>
+      </form>
+      <div class="auth-switch">
+        Sudah punya akun?
+        <a href="#" onclick="showPage('login')">Login</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <strong>RIYZ PROXY</strong>
+  <p>Secure Your Connection.</p>
+  <p>© 2026 RIYZ PROXY. All rights reserved.</p>
+</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script>
-const SUPABASE_URL = "https://aklmoqhptmyqfmmvjejy.supabase.co";
-const SUPABASE_KEY = "sb_publishable_M4eC9obD7UymGZ3pbRWsBA_Tjrpiwhq";
-
-const client = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
+const db = supabase.createClient(
+  'https://aklmoqhptmyqfmmvjejy.supabase.co',
+  'sb_publishable_M4eC9obD7UymGZ3pbRWsBA_Tjrpiwhq'
 );
 
 function showPage(page) {
   document.querySelectorAll('.page').forEach(section => {
     section.classList.remove('active');
   });
-
   document.getElementById(page).classList.add('active');
-  window.scrollTo(0, 0);
+  window.scrollTo(0,0);
 }
 
 async function demoRegister(event) {
   event.preventDefault();
-
-  const username = document.querySelector(
-    '#register input[autocomplete="username"]'
-  ).value.trim();
-
-  const email = document.querySelector(
-    '#register input[type="email"]'
-  ).value.trim();
-
+  const form = event.target;
+  const username = form.querySelector('input[type="text"]').value;
+  const email = form.querySelector('input[type="email"]').value;
   const password = document.getElementById('password').value;
-  const confirm = document.getElementById('confirmPassword').value;
+  const ulang = document.getElementById('confirmPassword').value;
 
-  if (username.length < 3) {
-    alert('Username minimal 3 karakter.');
-    return;
-  }
-
-  if (password !== confirm) {
+  if (password !== ulang) {
     alert('Konfirmasi password tidak cocok.');
     return;
   }
 
-  try {
-    const { data, error } = await client.auth.signUp({
-      email,
-      password,
-      options: {
-        data: { username }
-      }
-    });
+  const { error } = await db.auth.signUp({
+    email, password,
+    options: { data: { username } }
+  });
 
-    if (error) throw error;
-
-    alert(data.session
-      ? 'Pendaftaran berhasil! Kamu sudah login.'
-      : 'Pendaftaran berhasil! Silakan cek email untuk verifikasi akun.'
-    );
-
-    showPage('login');
-
-  } catch (error) {
-    alert('Pendaftaran gagal: ' + error.message);
-  }
+  if (error) return alert('Gagal daftar: ' + error.message);
+  alert('Pendaftaran diproses. Cek email kamu untuk konfirmasi.');
+  form.reset();
 }
 
 async function demoLogin(event) {
   event.preventDefault();
+  const form = event.target;
+  const email = form.querySelector('input[type="email"]').value;
+  const password = form.querySelector('input[type="password"]').value;
 
-  const email = document.querySelector(
-    '#login input[type="email"]'
-  ).value.trim();
+  const { error } = await db.auth.signInWithPassword({ email, password });
 
-  const password = document.querySelector(
-    '#login input[type="password"]'
-  ).value;
-
-  try {
-    const { data, error } = await client.auth.signInWithPassword({
-      email,
-      password
-    });
-
-    if (error) throw error;
-
-    alert('Login berhasil! Selamat datang di RIYZ PROXY.');
-
-  } catch (error) {
-    alert('Login gagal: ' + error.message);
-  }
+  if (error) return alert('Gagal login: ' + error.message);
+  alert('Login berhasil!');
 }
 </script>
+</body>
+</html>
