@@ -1,216 +1,140 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#070b18">
-<title>RIYZ PROXY</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090816">
+<title>RIYZ PROXY | Network Platform</title>
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;background:#070b18;color:#f4f7ff;
- font-family:Arial,sans-serif;padding-bottom:95px
-}
-header{
- display:flex;align-items:center;justify-content:space-between;
- padding:18px 20px;background:#0b1120;
- border-bottom:1px solid #1e2a43;position:sticky;top:0;z-index:5
-}
-.brand{display:flex;align-items:center;gap:12px}
-.logo{
- background:linear-gradient(135deg,#2674ff,#163b91);
- border:1px solid #65a5ff;border-radius:14px;
- width:48px;height:48px;display:grid;place-items:center;
- font-weight:bold;font-size:20px
-}
-.brand h2{font-size:18px;margin:0 0 5px}
-.brand small{color:#8c9bb5}
-.status{font-size:12px;color:#60a5fa}
-main{padding:24px 20px;max-width:700px;margin:auto}
-.page{display:none}
-.page.active{display:block}
-h1{font-size:25px;margin:0 0 10px}
-.muted{color:#96a3b9;line-height:1.5}
-.card{
- background:#0e1729;border:1px solid #23314c;
- border-radius:22px;padding:20px;margin:18px 0
-}
-input{
- width:100%;padding:16px;border-radius:13px;
- background:#080e1b;border:1px solid #293b5c;
- color:white;font-size:15px;outline:none
-}
-button{
- border:0;border-radius:13px;padding:16px;
- color:white;font-weight:bold;font-size:15px;cursor:pointer
-}
-.primary{
- width:100%;background:linear-gradient(100deg,#2463ef,#7738ee);
- margin-top:18px
-}
-.secondary{background:#172b50;color:#8fc0ff}
-.result{color:#65baff;word-break:break-word}
-nav{
- position:fixed;bottom:0;left:0;right:0;
- background:#0c1425;border:1px solid #263c68;
- border-radius:25px 25px 0 0;display:flex;
- justify-content:space-around;padding:12px 3px;
- z-index:10
-}
-nav button{
- background:transparent;color:#8998b2;
- padding:10px 5px;font-size:11px;flex:1
-}
-nav button.active{
- background:linear-gradient(120deg,#2864ed,#7938ed);
- color:white;border-radius:16px
-}
-nav span{display:block;font-size:19px;margin-bottom:5px}
-h3{margin-top:0}
-.feature{padding:15px 0;border-bottom:1px solid #26314a}
-.feature:last-child{border:0}
-a{color:#75adff}
-small{color:#9aa9c0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#090816;color:#fff;font-family:Arial,sans-serif}
+header{padding:20px 7%;display:flex;justify-content:space-between;align-items:center;background:#100d20;border-bottom:1px solid #302447}
+.logo{font-size:24px;font-weight:900;color:#a78bfa}
+nav{display:flex;gap:18px}
+nav a{color:#ddd;text-decoration:none;font-size:13px}
+.hero{text-align:center;padding:85px 7%;background:radial-gradient(ellipse at top,#38235d,#090816 70%)}
+.tag{color:#c4b5fd;border:1px solid #7050a8;border-radius:30px;padding:9px 15px;font-size:12px}
+h1{font-size:clamp(38px,8vw,65px);margin:30px 0 15px}
+h1 span{color:#a78bfa}
+.hero p{max-width:550px;margin:auto;color:#aaa;line-height:1.8}
+.btn{display:inline-block;background:#8655ed;color:white;padding:14px 23px;border-radius:9px;text-decoration:none;margin:25px 5px 0;font-weight:bold}
+.btn.alt{background:#211a34;border:1px solid #59447d}
+section{padding:60px 7%}
+.heading{text-align:center;margin-bottom:30px}
+.heading p{color:#aaa;margin-top:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:17px}
+.card{background:#171327;border:1px solid #302640;border-radius:15px;padding:24px}
+.card .icon{font-size:29px;margin-bottom:15px}
+.card h3{margin-bottom:12px}
+.card p{color:#aaa;font-size:14px;line-height:1.8}
+.status{font-size:12px;color:#86efac;margin-top:16px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin-bottom:35px}
+.stat{background:#171327;border:1px solid #302640;padding:20px;border-radius:13px}
+.stat strong{display:block;color:#c4b5fd;font-size:25px;margin-bottom:8px}
+.stat small{color:#aaa}
+.dark{background:#100d20}
+.cta{text-align:center;padding:40px;background:#1b1530;border:1px solid #49356d;border-radius:17px}
+footer{text-align:center;padding:28px;color:#888;border-top:1px solid #302640;font-size:13px}
+@media(max-width:600px){header{padding:18px 5%}nav{gap:10px}nav a{font-size:11px}.hero{padding:65px 6%}section{padding:48px 6%}}
 </style>
 </head>
 <body>
-
 <header>
- <div class="brand">
-  <div class="logo">RP</div>
-  <div>
-   <h2>RIYZ PROXY</h2>
-   <small>Powered by RIYZ</small>
-  </div>
- </div>
- <div class="status">● SYSTEM OFF</div>
+<div class="logo">RIYZ <span>PROXY</span></div>
+<nav>
+<a href="#beranda">Beranda</a>
+<a href="#layanan">Layanan</a>
+<a href="#fitur">Fitur</a>
+</nav>
 </header>
 
 <main>
-
-<section class="page active" id="home">
- <h1>Welcome to RIYZ PROXY</h1>
- <p class="muted">Premium Proxy Management Platform.</p>
- <div class="card">
-  <h2>RIYZ PROXY</h2>
-  <p class="muted">Kelola informasi IP dan pengaturan proxy milikmu dalam satu tempat.</p>
-  <button class="primary" onclick="showPage('cari')">MULAI SEKARANG</button>
- </div>
- <div class="card">
-  <h3>Menu layanan</h3>
-  <div class="feature">🌐 Informasi IP</div>
-  <div class="feature">🔎 Pemeriksaan alamat IP</div>
-  <div class="feature">🛡️ Pengelolaan SOCKS5 milik sendiri</div>
- </div>
+<section class="hero" id="beranda">
+<div class="tag">● RIYZ NETWORK PLATFORM</div>
+<h1>Secure Your<br><span>Connection.</span></h1>
+<p>Platform pengelolaan layanan jaringan dengan sistem modern, keamanan akun, dan pengalaman pengguna yang mudah.</p>
+<a href="#layanan" class="btn">Jelajahi layanan</a>
+<a href="#fitur" class="btn alt">Pelajari fitur</a>
 </section>
 
-<section class="page" id="cari">
- <h1>Cari IP</h1>
- <p class="muted">Masukkan alamat IP untuk melihat informasi jaringan dan lokasi perkiraannya.</p>
- <div class="card">
-  <input id="ipInput" placeholder="Contoh: 8.8.8.8">
-  <button class="primary" onclick="lookupIP()">🚀 CARI INFORMASI IP</button>
- </div>
- <div class="card" id="ipResult">
-  <small>DETAIL IP</small>
-  <p class="muted">Hasil pencarian akan muncul di sini.</p>
- </div>
+<section id="layanan">
+<div class="heading">
+<h2>Layanan Jaringan</h2>
+<p>Kenali layanan yang tersedia di RIYZ PROXY.</p>
+</div>
+<div class="grid">
+<div class="card">
+<div class="icon">🌐</div>
+<h3>HTTP / HTTPS</h3>
+<p>Informasi layanan proxy untuk koneksi jaringan yang sah dan terkelola.</p>
+<div class="status">Informasi layanan</div>
+</div>
+<div class="card">
+<div class="icon">🔐</div>
+<h3>SOCKS5</h3>
+<p>Informasi koneksi SOCKS5 dengan pengelolaan akses dan autentikasi.</p>
+<div class="status">Informasi layanan</div>
+</div>
+<div class="card">
+<div class="icon">📊</div>
+<h3>Monitoring</h3>
+<p>Rencana pemantauan status server dan penggunaan layanan.</p>
+<div class="status">Segera tersedia</div>
+</div>
+</div>
 </section>
 
-<section class="page" id="cek">
- <h1>Cek IP</h1>
- <p class="muted">Periksa alamat IP publik koneksi internet kamu.</p>
- <div class="card">
-  <button class="primary" onclick="checkIP()">PERIKSA IP SAYA</button>
-  <h2 class="result" id="myIP">Belum diperiksa</h2>
-  <p class="muted" id="myLocation">Tekan tombol untuk memulai.</p>
- </div>
+<section class="dark" id="fitur">
+<div class="heading">
+<h2>Fitur Platform</h2>
+<p>Pengelolaan akun dan layanan dalam satu tempat.</p>
+</div>
+<div class="grid">
+<div class="card">
+<div class="icon">👤</div>
+<h3>Dashboard Pengguna</h3>
+<p>Informasi profil, paket, status layanan, dan riwayat aktivitas.</p>
+</div>
+<div class="card">
+<div class="icon">🛡️</div>
+<h3>Panel Admin</h3>
+<p>Pengelolaan pengguna, layanan, paket, dan laporan.</p>
+</div>
+<div class="card">
+<div class="icon">💳</div>
+<h3>Pembayaran Otomatis</h3>
+<p>Rencana integrasi pembayaran digital dan verifikasi transaksi.</p>
+</div>
+<div class="card">
+<div class="icon">🔒</div>
+<h3>Keamanan Akun</h3>
+<p>Pengelolaan sesi, kontrol akses, dan perlindungan data.</p>
+</div>
+</div>
 </section>
 
-<section class="page" id="browser">
- <h1>Browser</h1>
- <p class="muted">Buka situs web melalui browser perangkat kamu.</p>
- <div class="card">
-  <input id="webInput" placeholder="https://example.com">
-  <button class="primary" onclick="openSite()">BUKA WEBSITE</button>
-  <p class="muted">Browser ini belum menggunakan routing SOCKS5.</p>
- </div>
+<section>
+<div class="heading">
+<h2>Status Pengembangan</h2>
+<p>Informasi tahapan pembangunan RIYZ PROXY.</p>
+</div>
+<div class="stats">
+<div class="stat"><strong>01</strong><small>Frontend</small></div>
+<div class="stat"><strong>02</strong><small>Backend</small></div>
+<div class="stat"><strong>03</strong><small>Database</small></div>
+<div class="stat"><strong>04</strong><small>Payment</small></div>
+</div>
+<div class="cta">
+<h2>Selamat datang di RIYZ PROXY</h2>
+<p style="color:#aaa;margin-top:12px">Platform layanan jaringan dalam pengembangan.</p>
+<a class="btn" href="mailto:admin@riyz-proxy.my.id">Hubungi Admin</a>
+</div>
 </section>
-
-<section class="page" id="akun">
- <h1>Akun RIYZ</h1>
- <p class="muted">Pengaturan profil dan layanan proxy.</p>
- <div class="card">
-  <h3>👤 Member RIYZ</h3>
-  <p class="muted">Status: Mode demo</p>
-  <p class="muted">Paket: Belum berlangganan</p>
-  <button class="primary" onclick="alert('Sistem akun akan diaktifkan setelah backend dibuat.')">LOGIN / REGISTER</button>
- </div>
- <div class="card">
-  <h3>SOCKS5 MANAGEMENT</h3>
-  <p class="muted">Pengelolaan server proxy pribadi akan tersedia setelah VPS dan backend disiapkan.</p>
- </div>
-</section>
-
 </main>
 
-<nav>
- <button class="active" onclick="showPage('home',this)"><span>🏠</span>Home</button>
- <button onclick="showPage('cari',this)"><span>🎯</span>Cari IP</button>
- <button onclick="showPage('cek',this)"><span>🔎</span>Cek IP</button>
- <button onclick="showPage('browser',this)"><span>🌐</span>Browser</button>
- <button onclick="showPage('akun',this)"><span>👤</span>Akun</button>
-</nav>
-
-<script>
-function showPage(id,btn){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- document.getElementById(id).classList.add('active');
- document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
- if(btn) btn.classList.add('active');
- else document.querySelectorAll('nav button')[0].classList.toggle('active',id==='home');
-}
-
-async function lookupIP(){
- const ip=document.getElementById('ipInput').value.trim();
- const box=document.getElementById('ipResult');
- if(!ip){alert('Masukkan alamat IP terlebih dahulu');return}
- box.innerHTML='<p class="muted">Sedang mencari informasi...</p>';
- try{
-  const r=await fetch('https://ipwho.is/'+encodeURIComponent(ip));
-  const d=await r.json();
-  if(!d.success)throw new Error('IP tidak ditemukan');
-  box.innerHTML=`<small>DETAIL IP TARGET</small>
-  <h3 class="result">${d.ip}</h3>
-  <p>🌍 ${d.country||'-'}, ${d.region||'-'}</p>
-  <p>ISP: ${d.connection?.isp||'-'}</p>
-  <p>ASN: ${d.connection?.asn||'-'}</p>`;
- }catch(e){box.innerHTML='<p class="muted">Pencarian gagal. Periksa IP dan koneksi internet.</p>'}
-}
-
-async function checkIP(){
- const ip=document.getElementById('myIP');
- const loc=document.getElementById('myLocation');
- ip.textContent='Memeriksa...';
- try{
-  const r=await fetch('https://ipwho.is/');
-  const d=await r.json();
-  if(!d.success)throw new Error();
-  ip.textContent=d.ip;
-  loc.textContent=(d.city||'-')+', '+(d.country||'-');
- }catch(e){ip.textContent='Tidak tersedia';loc.textContent='Periksa koneksi internet.'}
-}
-
-function openSite(){
- let url=document.getElementById('webInput').value.trim();
- if(!url)return alert('Masukkan alamat website');
- if(!/^https?:\/\//i.test(url))url='https://'+url;
- try{
-  if(new URL(url).protocol!=='https:' && new URL(url).protocol!=='http:')throw 0;
-  window.open(url,'_blank','noopener,noreferrer');
- }catch(e){alert('Alamat website tidak valid')}
-}
-</script>
+<footer>
+© 2026 RIYZ PROXY. Hak cipta dilindungi.
+<p style="margin-top:8px">Platform informasi layanan jaringan.</p>
+</footer>
 </body>
 </html>
